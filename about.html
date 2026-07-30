@@ -2,376 +2,243 @@
 <html lang="en">
 
 <head>
-    <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-VBQXHP5R5K"></script>
     <script>
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
-        gtag('js', new Date());
-        gtag('config', 'G-VBQXHP5R5K');
+        gtag("js", new Date());
+        gtag("config", "G-VBQXHP5R5K");
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About | Sushant Rana - Salesforce Developer</title>
+    <title>About & Career Journey | Sushant Rana Product Manager</title>
     <meta name="description"
-        content="Learn about Sushant Rana - Salesforce Developer & Admin with hands-on experience in CRM solutions and AI-powered automation.">
-    <link rel="canonical" href="https://imsushant2005.github.io/imsushant/about.html" />
+        content="The product story, engineering background, cybersecurity foundation, and product philosophy behind Sushant Rana — Assistant Product Manager at Techventivesolutions.">
+    <link rel="canonical" href="https://imsushant2005.github.io/imsushant/about.html">
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="About Sushant Rana — Product Journey">
+    <meta property="og:description"
+        content="Engineer -> Cybersecurity Specialization -> Salesforce CRM Delivery -> Assistant PM -> Solo AI Product Founder -> Future Global Product Leader.">
+    <meta property="og:url" content="https://imsushant2005.github.io/imsushant/about.html">
+    <meta property="og:image" content="https://imsushant2005.github.io/imsushant/images/myphoto.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/chatbot.css" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js" defer></script>
+    <script src="assets/js/main.js" defer></script>
+    <script src="assets/js/chatbot.js" defer></script>
 </head>
 
 <body>
-    <!-- Loading Screen -->
-    <div class="loading-overlay" id="loadingOverlay">
-        <div class="loader"></div>
-    </div>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Navigation -->
-    <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <nav class="navbar navbar-expand-lg fixed-top site-nav" aria-label="Primary navigation">
         <div class="container">
-            <a class="navbar-brand" href="index.html">Sushant Rana</a>
-            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <i data-feather="menu" style="color: #64ffda;"></i>
+            <a class="navbar-brand" href="index.html" aria-label="Sushant Rana home">
+                <span class="brand-mark">SR</span>
+                <span>Sushant Rana</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i data-feather="menu"></i>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
                     <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                     <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link" href="projects.html">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                    <li class="nav-item"><a class="nav-link" href="artifacts.html">Artifacts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="ai-workflow.html">AI Workflow</a></li>
+                    <li class="nav-item"><a class="nav-link" href="insights.html">Insights</a></li>
                     <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
-                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item nav-cta"><a class="btn btn-primary-custom" href="contact.html"><i data-feather="send"></i>Contact</a></li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- About Hero Section -->
-    <section class="py-5" style="margin-top: 80px; background: var(--primary);">
-        <div class="container py-5">
-            <div class="row align-items-center">
-                <div class="col-lg-5 text-center mb-5 mb-lg-0" data-aos="fade-right">
-                    <div class="profile-container">
-                        <div class="profile-glow"></div>
-                        <img src="images/myphoto.jpg" alt="Sushant Rana - Salesforce Developer" class="profile-img">
-                    </div>
-                </div>
-
-                <div class="col-lg-7" data-aos="fade-left">
-                    <span style="color: var(--accent); font-weight: 500; letter-spacing: 1px;">ABOUT ME</span>
-                    <h1 style="color: var(--light); font-size: 2.5rem; font-weight: 700; margin: 1rem 0;">
-                        I'm <span style="color: var(--accent);">Sushant Rana</span>
-                    </h1>
-                    <p
-                        style="color: var(--text-secondary); font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                        <strong style="color: var(--light);">Salesforce Developer</strong> and <strong
-                            style="color: var(--light);">Certified Agentforce Specialist</strong>
-                        focused on building intelligent CRM solutions and AI-powered business automation.
-                    </p>
-                    <p style="color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem;">
-                        I work at the intersection of <strong style="color: var(--accent);">Salesforce</strong> and
-                        <strong style="color: var(--accent);">Artificial Intelligence</strong>,
-                        creating solutions that automate workflows, improve sales efficiency, and reduce operational
-                        costs for businesses.
-                    </p>
-                    <p style="color: var(--text-secondary); line-height: 1.8;">
-                        My approach is business-first: I focus on understanding the problem before writing code.
-                        This mindset, combined with hands-on mentorship from a <strong
-                            style="color: var(--light);">Salesforce Architect with 12+ years of experience</strong>,
-                        has shaped how I approach enterprise-grade solutions.
+    <main id="main">
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="about-hero-title">
+            <div class="container">
+                <div class="section-header" data-reveal style="max-width: 800px;">
+                    <span class="section-kicker">Product Origin & Narrative</span>
+                    <h1 class="section-title" id="about-hero-title">From Code & Security Architecture to Customer Discovery & AI Product Strategy.</h1>
+                    <p class="section-subtitle">
+                        My career path wasn't built on standard management theory—it was forged by shipping software, speaking directly to customers, and taking responsibility for business outcomes.
                     </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Experience & Background -->
-    <section class="py-5" style="background: var(--secondary);">
-        <div class="container py-4">
-            <h2 class="section-title text-center" data-aos="fade-up">Professional Background</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Real-world experience and industry
-                mentorship</p>
-
-            <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
-                <div class="col-lg-6">
-                    <div class="glass-panel p-4 h-100" style="border-radius: 8px;">
-                        <div class="d-flex align-items-start mb-3">
-                            <div
-                                style="width: 50px; height: 50px; background: var(--accent-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                                <i data-feather="briefcase" style="color: var(--accent);"></i>
-                            </div>
-                            <div>
-                                <h4 style="color: var(--light); font-size: 1.2rem; margin-bottom: 0.25rem;">Junior
-                                    Software Engineer</h4>
-                                <p style="color: var(--accent); font-size: 0.9rem; margin: 0;">Internship Experience</p>
-                            </div>
-                        </div>
-                        <p style="color: var(--text-secondary); line-height: 1.7;">
-                            Worked on production-level systems and enterprise CRM workflows. Gained hands-on experience
-                            with
-                            real business requirements, deployment processes, and working with cross-functional teams.
+        <!-- The Story Section -->
+        <section class="section surface" aria-labelledby="story-title">
+            <div class="container">
+                <div class="grid-2">
+                    <div data-reveal>
+                        <span class="section-kicker">Career Arc</span>
+                        <h2 class="section-title" id="story-title">The Product Leadership Journey</h2>
+                        <p style="margin-bottom: 1.25rem;">
+                            I started my computer science education at COER University with a specialization in <strong>Cybersecurity</strong>. Understanding systems, data flows, role-based access control, and platform integrity gave me a deep appreciation for technical fundamentals.
                         </p>
-                        <div style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-top: 1rem;">
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                <strong style="color: var(--light);">Key Outcomes:</strong> Built automation flows,
-                                integrated third-party APIs,
-                                collaborated on system design documentation.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="glass-panel p-4 h-100" style="border-radius: 8px;">
-                        <div class="d-flex align-items-start mb-3">
-                            <div
-                                style="width: 50px; height: 50px; background: var(--accent-soft); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">
-                                <i data-feather="users" style="color: var(--accent);"></i>
-                            </div>
-                            <div>
-                                <h4 style="color: var(--light); font-size: 1.2rem; margin-bottom: 0.25rem;">Salesforce
-                                    Architecture Mentorship</h4>
-                                <p style="color: var(--accent); font-size: 0.9rem; margin: 0;">Remote Training | WFH</p>
-                            </div>
-                        </div>
-                        <p style="color: var(--text-secondary); line-height: 1.7;">
-                            Direct mentorship under a Salesforce Architect with 12+ years of industry experience working
-                            with international clients.
-                            This wasn't tutorial learning — it was real project guidance, code reviews, and
-                            architectural decision-making.
+                        <p style="margin-bottom: 1.25rem;">
+                            Joining <strong>Techventivesolutions</strong> as a Software Engineer, I delivered Salesforce CRM features across sprint cycles for international clients. Working hands-on with APIs, cloud infrastructure, and permission sets showed me the bridge between technical capability and business workflow.
                         </p>
-                        <div style="border-left: 3px solid var(--accent); padding-left: 1rem; margin-top: 1rem;">
-                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                <strong style="color: var(--light);">Focus Areas:</strong> Security Model, Apex best
-                                practices, LWC development,
-                                Flow optimization, API integrations.
-                            </p>
+                        <p style="margin-bottom: 1.25rem;">
+                            Driven by a desire to own the <em>"Why"</em> and <em>"What"</em> behind product features, I transitioned into an <strong>Assistant Product Manager</strong> functional role in Feb 2026. Today, I own requirements, user story mapping, and PRD definitions across 3 concurrent international client accounts.
+                        </p>
+                        <p>
+                            Simultaneously, as Founder of <strong>BhojFlow</strong>, I interviewed 25+ restaurant owners to discover operational friction points and solo-built an AI web application from idea to production.
+                        </p>
+                    </div>
+
+                    <!-- Career Timeline Visual -->
+                    <div data-reveal style="background: var(--bg-alt); padding: 2rem; border-radius: var(--radius-lg); border: 1px solid var(--border);">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">FEB 2026 — PRESENT</div>
+                                <h3 class="timeline-role">Assistant Product Manager (Functional Role)</h3>
+                                <div class="timeline-company">Techventivesolutions</div>
+                                <p style="font-size: 0.875rem;">Owning product discovery, requirement mapping, and release backlogs for 3 international accounts.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">SOLO FOUNDER & PRODUCT LEAD</div>
+                                <h3 class="timeline-role">BhojFlow — AI Web Application</h3>
+                                <div class="timeline-company">Idea to Production</div>
+                                <p style="font-size: 0.875rem;">Interviewed 25+ restaurant owners, prioritized MVP roadmap, and executed AI-assisted development.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">NOV 2025 — FEB 2026</div>
+                                <h3 class="timeline-role">Software Engineer (Foundation)</h3>
+                                <div class="timeline-company">Techventivesolutions</div>
+                                <p style="font-size: 0.875rem;">Built Salesforce CRM architecture, APIs, and permission set integrations for client accounts.</p>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-date">2022 — 2026</div>
+                                <h3 class="timeline-role">B.Tech Computer Science (Cybersecurity)</h3>
+                                <div class="timeline-company">COER University</div>
+                                <p style="font-size: 0.875rem;">Specialized in security models, data protection, and cloud software engineering.</p>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Core Competencies -->
-    <section class="py-5" style="background: var(--primary);">
-        <div class="container py-4">
-            <h2 class="section-title text-center" data-aos="fade-up">Core Competencies</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">What I bring to the table</p>
+        <!-- Product Philosophy Section -->
+        <section class="section" aria-labelledby="philosophy-title">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Core Convictions</span>
+                    <h2 class="section-title" id="philosophy-title">My Product Philosophy</h2>
+                    <p class="section-subtitle">Four guiding principles that shape how I build software and lead product decisions.</p>
+                </div>
 
-            <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
-                <!-- Salesforce -->
-                <div class="col-lg-4">
-                    <div class="glass-panel p-4 h-100" style="border-radius: 8px;">
-                        <h4
-                            style="color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
-                            Salesforce Ecosystem
-                        </h4>
-                        <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.2rem;">
-                            <li>Salesforce Administration & Configuration</li>
-                            <li>Apex Development & Triggers</li>
-                            <li>Lightning Web Components (LWC)</li>
-                            <li>Flows & Process Automation</li>
-                            <li>Security Model & Sharing Rules</li>
-                            <li>REST/SOAP API Integrations</li>
-                            <li>Agentforce Concepts</li>
+                <div class="grid-2" data-reveal>
+                    <div class="card-custom">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--accent);">01</span>
+                            <h4>Customer Problem First, Technology Second</h4>
+                        </div>
+                        <p>No amount of technical elegance saves a product that doesn't solve a real human pain point. I ground every PRD in customer interviews and verified evidence.</p>
+                    </div>
+
+                    <div class="card-custom">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--accent);">02</span>
+                            <h4>Evidence & Prioritization Over Opinion</h4>
+                        </div>
+                        <p>Roadmaps fail when driven by HIPPO (highest paid person's opinion). I rely on RICE scoring, MoSCoW prioritization, and clear trade-off analysis.</p>
+                    </div>
+
+                    <div class="card-custom">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--accent);">03</span>
+                            <h4>AI as a 10x Speed Multiplier</h4>
+                        </div>
+                        <p>AI tools like Cursor, Claude 3.5, and Copilot don't replace product thinking—they collapse discovery and prototyping timelines from weeks to days.</p>
+                    </div>
+
+                    <div class="card-custom">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                            <span style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; color: var(--accent);">04</span>
+                            <h4>Security & Platform Architecture Integrity</h4>
+                        </div>
+                        <p>Coming from cybersecurity, I treat data permissioning, role-based access, and system scalability as core product requirements, not afterthoughts.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Competencies Matrix -->
+        <section class="section surface" aria-labelledby="skills-title">
+            <div class="container">
+                <div class="section-header" data-reveal>
+                    <span class="section-kicker">Capabilities Matrix</span>
+                    <h2 class="section-title" id="skills-title">Skills & Methodologies</h2>
+                </div>
+
+                <div class="grid-3" data-reveal>
+                    <div class="card-custom">
+                        <h4>Product & Strategy</h4>
+                        <ul style="margin-top: 1rem; padding-left: 1.25rem; font-size: 0.9375rem; color: var(--text-muted);">
+                            <li>Product Discovery & PRDs</li>
+                            <li>Go-To-Market (GTM) Strategy</li>
+                            <li>Roadmap Execution</li>
+                            <li>Stakeholder Alignment</li>
+                            <li>User Story Mapping</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-custom">
+                        <h4>Security & Salesforce CRM</h4>
+                        <ul style="margin-top: 1rem; padding-left: 1.25rem; font-size: 0.9375rem; color: var(--text-muted);">
+                            <li>Role-Based Access Design</li>
+                            <li>Salesforce Profile & Perm Sets</li>
+                            <li>CRM Data Handling & Workflow</li>
+                            <li>Agentforce Certification</li>
+                            <li>Copado DevOps Certification</li>
+                        </ul>
+                    </div>
+
+                    <div class="card-custom">
+                        <h4>AI & Tech Stack</h4>
+                        <ul style="margin-top: 1rem; padding-left: 1.25rem; font-size: 0.9375rem; color: var(--text-muted);">
+                            <li>ChatGPT, Claude 3.5, Cursor</li>
+                            <li>GitHub Copilot & Prompting</li>
+                            <li>Python & Cloud APIs</li>
+                            <li>Agile / Scrum / SAFe</li>
+                            <li>Jira & Git Workflows</li>
                         </ul>
                     </div>
                 </div>
-
-                <!-- AI & Automation -->
-                <div class="col-lg-4">
-                    <div class="glass-panel p-4 h-100" style="border-radius: 8px;">
-                        <h4
-                            style="color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
-                            AI & Intelligent Automation
-                        </h4>
-                        <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.2rem;">
-                            <li>AI Agent Development</li>
-                            <li>LLM Integration & Prompting</li>
-                            <li>Machine Learning (Python, TensorFlow)</li>
-                            <li>Computer Vision (OpenCV, MediaPipe)</li>
-                            <li>Natural Language Processing</li>
-                            <li>Workflow Automation</li>
-                            <li>Intelligent Decision Systems</li>
-                        </ul>
-                    </div>
-                </div>
-
-                <!-- Product & Development -->
-                <div class="col-lg-4">
-                    <div class="glass-panel p-4 h-100" style="border-radius: 8px;">
-                        <h4
-                            style="color: var(--accent); font-size: 1.1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
-                            <span
-                                style="width: 8px; height: 8px; background: var(--accent); border-radius: 50%;"></span>
-                            Product & Full-Stack
-                        </h4>
-                        <ul style="color: var(--text-secondary); line-height: 2; padding-left: 1.2rem;">
-                            <li>System Design Fundamentals</li>
-                            <li>API Development (FastAPI, REST)</li>
-                            <li>Flutter & Dart (Mobile Apps)</li>
-                            <li>React (Frontend)</li>
-                            <li>SQL & NoSQL Databases</li>
-                            <li>Git Version Control</li>
-                            <li>Docker & Deployment</li>
-                        </ul>
-                    </div>
-                </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Professional Journey -->
-    <section class="py-5" style="background: var(--secondary);">
-        <div class="container py-4">
-            <h2 class="section-title text-center" data-aos="fade-up">Professional Journey</h2>
-            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Key milestones and growth</p>
-
-            <div class="row">
-                <div class="col-lg-10 mx-auto">
-                    <div class="row g-4" data-aos="fade-up" data-aos-delay="200">
-                        <div class="col-md-6">
-                            <div class="glass-panel p-4"
-                                style="border-radius: 8px; border-left: 3px solid var(--accent);">
-                                <span
-                                    style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">CERTIFICATION</span>
-                                <h5 style="color: var(--light); margin: 0.5rem 0;">Salesforce Certified Agentforce
-                                    Specialist</h5>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                    Official Salesforce credential validating expertise in AI-powered CRM solutions.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="glass-panel p-4"
-                                style="border-radius: 8px; border-left: 3px solid var(--accent);">
-                                <span
-                                    style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">ACHIEVEMENT</span>
-                                <h5 style="color: var(--light); margin: 0.5rem 0;">IILM Hackaverse Qualifier</h5>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                    Competed and qualified in a national-level hackathon, solving real-world business
-                                    problems.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="glass-panel p-4"
-                                style="border-radius: 8px; border-left: 3px solid var(--accent);">
-                                <span
-                                    style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">INTERNSHIP</span>
-                                <h5 style="color: var(--light); margin: 0.5rem 0;">Junior Software Engineer</h5>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                    Hands-on experience with production systems, CRM workflows, and enterprise
-                                    development.
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-md-6">
-                            <div class="glass-panel p-4"
-                                style="border-radius: 8px; border-left: 3px solid var(--accent);">
-                                <span
-                                    style="color: var(--accent); font-size: 0.85rem; font-weight: 500;">MENTORSHIP</span>
-                                <h5 style="color: var(--light); margin: 0.5rem 0;">Salesforce Architect Guidance</h5>
-                                <p style="color: var(--text-secondary); font-size: 0.9rem; margin: 0;">
-                                    12+ years industry experience. WFH training with international client exposure.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CTA Section -->
-    <section class="py-5" style="background: var(--primary);">
-        <div class="container py-4 text-center" data-aos="fade-up">
-            <h3 style="color: var(--light); margin-bottom: 1rem;">Let's Work Together</h3>
-            <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto 2rem;">
-                I'm actively seeking Salesforce Developer, Admin, or Consultant roles.
-                Open to WFH or Hybrid opportunities.
-            </p>
-            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center">
-                <a href="contact.html" class="btn btn-cyber">
-                    <i data-feather="mail" class="me-2" style="width: 18px; height: 18px;"></i>Contact Me
-                </a>
-                <a href="resume.html" class="btn btn-outline-cyber">
-                    <i data-feather="download" class="me-2" style="width: 18px; height: 18px;"></i>View Resume
-                </a>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
-                    <p class="mb-0" style="color: var(--text-secondary);">
-                        © 2025 Sushant Rana. Building solutions that matter.
-                    </p>
-                </div>
-                <div class="col-md-6 text-center text-md-end">
-                    <div class="social-links">
-                        <a href="https://github.com/imSushant2005" target="_blank" aria-label="GitHub Profile">
-                            <i data-feather="github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/sushantrana05/" target="_blank"
-                            aria-label="LinkedIn Profile">
-                            <i data-feather="linkedin"></i>
-                        </a>
-                        <a href="mailto:sushantrana2005@gmail.com" aria-label="Email Sushant Rana">
-                            <i data-feather="mail"></i>
-                        </a>
-                    </div>
-                </div>
+            <div class="footer-bottom">
+                <div>&copy; <span data-current-year>2026</span> Sushant Rana. Portfolio built for Product Hiring Leaders.</div>
+                <div><a href="index.html" style="color: #94A3B8;">Back to Home</a></div>
             </div>
         </div>
     </footer>
-
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 600,
-            easing: 'ease-out',
-            once: true
-        });
-
-        // Initialize Feather Icons
-        feather.replace();
-
-        // Loading Screen
-        window.addEventListener('load', () => {
-            document.getElementById('loadingOverlay').classList.add('fade-out');
-        });
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
-    </script>
-    <script src="assets/js/main.js"></script>
-    <script src="assets/js/chatbot.js"></script>
 </body>
 
 </html>
