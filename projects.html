@@ -11,14 +11,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Case Studies | Sushant Rana Product Manager</title>
+    <title>Engineering Case Studies &amp; Hackathon Builds | Sushant Rana</title>
     <meta name="description"
-        content="Deep-dive product case studies by Sushant Rana covering BhojFlow AI, QRCraft SaaS, and Salesforce Recruitment Platform. Featuring discovery, RICE scoring, PRDs, user stories, and launch metrics.">
+        content="Engineering case studies and college/hackathon projects by Sushant Rana: BhojFlow AI Web App, QRCraft SaaS, Enterprise Recruitment System, Langua Link, FightCam AI, and Snake Fusion.">
     <link rel="canonical" href="https://imsushant2005.github.io/imsushant/projects.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="Product Case Studies — Sushant Rana">
+    <meta property="og:title" content="Engineering Case Studies &amp; Hackathon Builds — Sushant Rana">
     <meta property="og:description"
-        content="Comprehensive 18-part PM case studies with customer research, RICE prioritization, user stories, trade-offs, and metrics.">
+        content="Architecture decisions, API integrations, RBAC design, CI/CD workflows, plus college and hackathon projects with demos and code.">
     <meta property="og:url" content="https://imsushant2005.github.io/imsushant/projects.html">
     <meta property="og:image" content="https://imsushant2005.github.io/imsushant/images/myphoto.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -65,109 +65,96 @@
     </nav>
 
     <main id="main">
+        <!-- Production & Client Engineering Case Studies -->
         <section class="hero" aria-labelledby="projects-hero-title">
             <div class="container">
-                <div class="section-header" data-reveal style="max-width: 800px;">
-                    <span class="section-kicker">Product Case Studies</span>
-                    <h1 class="section-title" id="projects-hero-title">Detailed Product Discovery, Prioritization, & Delivery.</h1>
+                <div class="section-header" data-reveal style="max-width: 820px;">
+                    <span class="section-kicker">Engineering Case Studies</span>
+                    <h1 class="section-title" id="projects-hero-title">Architecture, Release Workflows, RBAC Design, &amp; Cloud Delivery.</h1>
                     <p class="section-subtitle">
-                        Rigorous documentation of real product initiatives—from 25+ customer interviews to RICE feature scoring, user stories, acceptance criteria, and post-launch retrospectives.
+                        Engineering write-ups covering API design, CI/CD release steps, RBAC permission models, infrastructure trade-offs, and scalability decisions — followed by my college &amp; hackathon builds below.
                     </p>
                 </div>
 
                 <!-- Case Study Selector Tabs -->
                 <div data-tab-group data-reveal>
                     <div class="tab-nav" role="tablist">
-                        <button class="tab-btn active" data-tab-target="bhojflow-pane" role="tab" aria-selected="true"><i data-feather="grid"></i> BhojFlow (AI App)</button>
+                        <button class="tab-btn active" data-tab-target="bhojflow-pane" role="tab" aria-selected="true"><i data-feather="grid"></i> BhojFlow (AI Web App)</button>
                         <button class="tab-btn" data-tab-target="qrcraft-pane" role="tab" aria-selected="false"><i data-feather="code"></i> QRCraft (SaaS Platform)</button>
-                        <button class="tab-btn" data-tab-target="salesforce-pane" role="tab" aria-selected="false"><i data-feather="shield"></i> Salesforce Recruitment System</button>
+                        <button class="tab-btn" data-tab-target="salesforce-pane" role="tab" aria-selected="false"><i data-feather="shield"></i> Enterprise Recruitment System</button>
                     </div>
 
                     <!-- PANE 1: BHOJFLOW -->
                     <div id="bhojflow-pane" class="tab-pane active" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">BhojFlow Product Case Study • Solo Founder & Product Lead</span>
-                                <span class="pill verified"><i data-feather="check"></i>Resume Sourced</span>
+                                <span class="artifact-title">BhojFlow Engineering Case Study • Solo-Built AI Web Application</span>
+                                <span class="pill verified"><i data-feather="check"></i>Production MVP</span>
                             </div>
                             <div class="artifact-body">
-                                <h2>1. Overview & Business Context</h2>
+                                <h2>1. Overview &amp; Technical Context</h2>
                                 <p>
-                                    BhojFlow is an AI-powered web application designed to streamline daily operational workflows for independent restaurant owners. As solo founder and product lead, I owned end-to-end product strategy, customer discovery, feature prioritization, technical architecture, and UX design.
+                                    BhojFlow is an AI-powered web application built to streamline daily operational workflows for independent restaurant operators. As solo builder, I owned the full engineering lifecycle from initial architecture to live production MVP — balancing scalability, reliability, and cloud infrastructure cost.
                                 </p>
 
-                                <h3>2. Customer Discovery (25+ Interviews)</h3>
+                                <h3>2. System Requirements &amp; Constraints</h3>
                                 <p>
-                                    To avoid building on assumptions, I conducted structured qualitative interviews with <strong>25+ restaurant owners and managers</strong> across North India. Key findings:
+                                    Direct validation with operators established strict constraints that guided the technical design:
                                 </p>
                                 <ul>
-                                    <li><strong>Primary Pain Point:</strong> 72% reported inventory waste and inefficient manual order routing during peak hours.</li>
-                                    <li><strong>Secondary Friction:</strong> High cost of complex POS systems built for large enterprise chains rather than standalone outlets.</li>
+                                    <li><strong>Low-Latency Reliability:</strong> Kitchen &amp; counter workflows must degrade gracefully under intermittent connectivity without losing order state.</li>
+                                    <li><strong>Strict Cost Ceiling:</strong> Architecture had to run reliably at low recurring cloud cost without managed GPU clusters or dedicated DevOps overhead.</li>
                                 </ul>
 
-                                <h3>3. User Personas & Journey Mapping</h3>
-                                <p>
-                                    <strong>Primary Persona:</strong> <em>Rajesh, Independent Restaurant Owner</em>. Needs real-time order visibility, simple menu update capabilities, and low-overhead AI recommendations without complex staff retraining.
-                                </p>
-
-                                <h3>4. Feature Prioritization (RICE Framework)</h3>
-                                <p>Evaluated candidate features using RICE (Reach x Impact x Confidence / Effort):</p>
+                                <h3>3. Architecture &amp; Engineering Trade-offs</h3>
+                                <p>Key engineering trade-offs made to deliver a dependable MVP solo:</p>
                                 <div style="overflow-x: auto; margin-bottom: 1.5rem;">
                                     <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse; border: 1px solid var(--border);">
                                         <thead style="background: var(--bg-alt);">
                                             <tr>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Feature</th>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Reach</th>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Impact</th>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Confidence</th>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Effort</th>
-                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">RICE Score</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Engineering Area</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Decision Taken</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Trade-off &amp; Rationale</th>
                                             </tr>
                                         </thead>
                                         <tbody>
                                             <tr>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>AI Demand Forecaster</strong></td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">500 users/mo</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">High (3.0)</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">80%</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">2 Person-wks</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700; color: var(--accent);">600.0</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>State Sync</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Scheduled HTTP Polling (v1)</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Avoided stateful WebSocket scaling complexity in v1 to keep uptime stable and infra simple.</td>
                                             </tr>
                                             <tr>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">WhatsApp Order Notifications</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">800 users/mo</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Med (2.0)</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">90%</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">3 Person-wks</td>
-                                                <td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700;">480.0</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>AI Inference</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Hosted Model APIs</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Paid per-request inference rather than fixed GPU hosting cost, keeping MVP infrastructure lean.</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Release Cycle</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Staged Rollouts &amp; Live Feedback</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Validated API changes in staging before production; iterated quickly from real user feedback.</td>
                                             </tr>
                                         </tbody>
                                     </table>
                                 </div>
 
-                                <h3>5. User Stories & Acceptance Criteria</h3>
+                                <h3>4. Feature Acceptance &amp; Edge-Case Verification</h3>
                                 <div style="background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 1.5rem;">
-                                    <p style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin-bottom: 0.5rem;">USER STORY #BHOJ-102</p>
-                                    <p><strong>As a</strong> restaurant manager, <strong>I want to</strong> view AI-generated daily stock usage predictions, <strong>so that</strong> I can reduce ingredient wastage before peak weekends.</p>
+                                    <p style="font-family: var(--font-mono); font-size: 0.8125rem; color: var(--accent); margin-bottom: 0.5rem;">SPEC #BHOJ-102 — STOCK PREDICTION MODULE</p>
+                                    <p><strong>Behavior:</strong> Compute rolling 14-day ingredient consumption trends, surface top 5 high-risk perishable items, and trigger low-threshold alerts below 20% safety stock.</p>
                                     <hr style="margin: 0.75rem 0; border-color: var(--border);">
-                                    <p style="font-size: 0.875rem;"><strong>Acceptance Criteria:</strong></p>
+                                    <p style="font-size: 0.875rem;"><strong>Verification Checks:</strong></p>
                                     <ul style="font-size: 0.875rem; margin-bottom: 0;">
-                                        <li>System calculates inventory trends based on past 14 days of order history.</li>
-                                        <li>Dashboard displays top 5 high-risk perishable ingredients.</li>
-                                        <li>Alert triggers if predicted inventory drops below 20% safety threshold.</li>
+                                        <li>Handles incomplete historical windows (&lt;14 days) without divide-by-zero or null crashes.</li>
+                                        <li>Caches last valid prediction payload locally on transient API timeout.</li>
+                                        <li>Rejects negative or malformed inventory inputs at API boundary validation.</li>
                                     </ul>
                                 </div>
 
-                                <h3>6. Technical Architecture & Trade-offs</h3>
-                                <p>
-                                    Leveraged AI-assisted development tools (Cursor & Claude 3.5 Sonnet) to accelerate iteration speed while enforcing strict cloud cost boundaries. Sacrificed custom real-time WebSockets in MVP v1 in favor of polling to guarantee 99.9% uptime with minimal cloud maintenance.
-                                </p>
-
-                                <h3>7. Metrics & Key Results</h3>
+                                <h3>5. Engineering Outcomes</h3>
                                 <ul>
-                                    <li>25+ customer interviews completed & translated into prioritized user stories.</li>
-                                    <li>Solo-launched MVP web app from concept to production.</li>
-                                    <li>Reduced feature delivery cycle time by ~60% using AI workflows.</li>
+                                    <li>Solo-built and launched full MVP web application from architecture to production.</li>
+                                    <li>Maintained predictable low cloud cost while keeping core workflows responsive and reliable.</li>
+                                    <li>Iterated continuously from live user feedback across structured Git-tracked releases.</li>
                                 </ul>
                             </div>
                         </article>
@@ -177,64 +164,242 @@
                     <div id="qrcraft-pane" class="tab-pane" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">QRCraft SaaS Case Study • Product Lead</span>
-                                <span class="pill verified"><i data-feather="check"></i>Resume Sourced</span>
+                                <span class="artifact-title">QRCraft SaaS Engineering Case Study • Engineering Contributor</span>
+                                <span class="pill verified"><i data-feather="check"></i>Live SaaS Platform</span>
                             </div>
                             <div class="artifact-body">
-                                <h2>1. Product Overview</h2>
+                                <h2>1. Platform Overview &amp; Engineering Contribution</h2>
                                 <p>
-                                    QRCraft is a B2B SaaS platform for dynamic QR code generation, trackable analytics, and custom domain routing built at Techventivesolutions. I served as Product Lead, owning product planning, requirement definitions, and roadmap execution.
+                                    QRCraft is a B2B SaaS platform for dynamic QR code generation, trackable scan analytics, and custom destination routing. I contributed across requirements alignment, API-based tracking workflows, and scalable infrastructure trade-offs alongside the engineering team.
                                 </p>
 
-                                <h3>2. Adoption Growth & Key Metrics</h3>
+                                <h3>2. Platform Scale &amp; Operational Benchmarks</h3>
                                 <ul>
-                                    <li>Scaled platform adoption to <strong>50+ active business users</strong>.</li>
-                                    <li>Enabled creation and management of <strong>500+ custom QR codes</strong> with real-time scan analytics.</li>
-                                    <li>Maintained sub-100ms URL redirection latency across dynamic campaigns.</li>
+                                    <li>Supported live platform growth serving <strong>50+ active users</strong>.</li>
+                                    <li>Enabled generation and management of <strong>500+ custom QR codes</strong> with scan analytics.</li>
+                                    <li>Focused on low-latency destination redirection and clean API contracts for analytics ingestion.</li>
                                 </ul>
 
-                                <h3>3. MoSCoW Prioritization & Backlog Management</h3>
-                                <p>Collaborated with engineering to divide release scope across sprint cycles:</p>
+                                <h3>3. Release Scoping &amp; Infrastructure Trade-offs</h3>
+                                <p>Structured sprint deliverables to separate core reliability from deferred platform enhancements:</p>
                                 <ul>
-                                    <li><strong>Must Have:</strong> Dynamic QR destination editing, scan analytics dashboard, exportable SVG/PNG vectors.</li>
-                                    <li><strong>Should Have:</strong> Custom logo overlay, geo-location scan tracking.</li>
-                                    <li><strong>Could Have:</strong> Password-protected landing destinations.</li>
-                                    <li><strong>Won't Have (v1):</strong> White-label domain SSL auto-provisioning (deferred to v2).</li>
+                                    <li><strong>Core v1 Release:</strong> Dynamic QR destination routing, scan analytics ingestion, SVG/PNG vector export APIs.</li>
+                                    <li><strong>Iterative Enhancements:</strong> Custom logo overlay processing and geo-location scan attribution.</li>
+                                    <li><strong>Security &amp; Access:</strong> Optional password-protected destination gates.</li>
+                                    <li><strong>Deferred Architecture (v2):</strong> Automated white-label custom domain SSL provisioning (deferred to keep v1 infra footprint simple).</li>
                                 </ul>
                             </div>
                         </article>
                     </div>
 
-                    <!-- PANE 3: SALESFORCE RECRUITMENT -->
+                    <!-- PANE 3: ENTERPRISE RECRUITMENT -->
                     <div id="salesforce-pane" class="tab-pane" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">Salesforce Recruitment Management System • Assistant PM</span>
-                                <span class="pill verified"><i data-feather="check"></i>Resume Sourced</span>
+                                <span class="artifact-title">Enterprise Recruitment Management System • Cloud CRM Workflow &amp; RBAC</span>
+                                <span class="pill verified"><i data-feather="check"></i>Enterprise CRM</span>
                             </div>
                             <div class="artifact-body">
-                                <h2>1. Enterprise Problem Framing</h2>
+                                <h2>1. Engineering Problem &amp; System Design Context</h2>
                                 <p>
-                                    International client accounts suffered from manual hiring workflows, scattered candidate records, and fragmented role handoffs. I gathered stakeholder requirements to design an automated Salesforce CRM recruitment platform.
+                                    Client hiring teams operated with manual workflows, duplicate candidate records, and inconsistent handoffs across departments. I contributed to designing and implementing a structured cloud CRM recruitment pipeline with automated transitions and strict role-based access control.
                                 </p>
 
-                                <h3>2. Role-Based Access Architecture</h3>
-                                <p>Designed and documented permissions across 4 distinct user roles:</p>
+                                <h3>2. 4-Role RBAC &amp; Least-Privilege Architecture</h3>
+                                <p>Implemented and verified object-level and field-level permissions across 4 distinct roles:</p>
                                 <ul>
-                                    <li><strong>Recruiter:</strong> Full candidate intake, interview scheduling, and offer letter generation.</li>
-                                    <li><strong>Hiring Manager:</strong> Candidate scorecards, interview feedback submission, and approval rights.</li>
-                                    <li><strong>Interviewer:</strong> Read-only resume access and structured scorecard submission.</li>
-                                    <li><strong>System Administrator:</strong> Audit log monitoring and role-permission assignment.</li>
+                                    <li><strong>Recruiter:</strong> Read/Write candidate intake, interview scheduling, and offer generation workflows.</li>
+                                    <li><strong>Hiring Manager:</strong> Scorecard review, feedback submission, and stage approval gates (no compensation edit rights).</li>
+                                    <li><strong>Interviewer:</strong> Read-only candidate resume access and structured scorecard submission with <strong>salary fields masked</strong> at field level.</li>
+                                    <li><strong>System Administrator:</strong> Audit log monitoring, permission set governance, and role assignment.</li>
                                 </ul>
 
-                                <h3>3. 5-Stage Workflow Design & Impact</h3>
+                                <h3>3. 5-Stage Automated Pipeline &amp; Release Impact</h3>
                                 <p>
-                                    Structured a standardized 5-stage recruitment funnel (Application $\rightarrow$ Screening $\rightarrow$ Technical Review $\rightarrow$ Executive Interview $\rightarrow$ Offer Stage), eliminating duplicate records and reducing candidate handoff delays.
+                                    Engineered a standardized 5-stage recruitment pipeline (<strong>Application → Screening → Technical Review → Executive Interview → Offer Stage</strong>) with validation rules and automated stage handoffs — eliminating duplicate candidate records and enforcing auditability across client environments.
                                 </p>
                             </div>
                         </article>
                     </div>
 
+                </div>
+            </div>
+        </section>
+
+        <!-- College & Hackathon Projects Section -->
+        <section id="hackathon-projects" class="section surface" aria-labelledby="hackathon-heading">
+            <div class="container">
+                <div class="section-header" data-reveal style="max-width: 820px;">
+                    <span class="section-kicker">College &amp; Hackathon Engineering Portfolio</span>
+                    <h2 class="section-title" id="hackathon-heading">Real-Time Apps, Computer Vision SDKs, &amp; Mobile Builds</h2>
+                    <p class="section-subtitle">
+                        Hands-on software built during my B.Tech CSE (Cybersecurity) program at COER University and hackathons — demonstrating full-stack Python APIs, WebSockets, OpenCV/MediaPipe, and Flutter engineering.
+                    </p>
+                </div>
+
+                <!-- Project A: Langua Link -->
+                <article id="langua-link" class="artifact-box" style="margin-bottom: 2.5rem;" data-reveal>
+                    <div class="artifact-header">
+                        <span class="artifact-title">01. Langua Link — Real-Time Multilingual Voice &amp; Chat Platform</span>
+                        <span class="pill verified">FastAPI · WebSockets · React · RVC</span>
+                    </div>
+                    <div class="artifact-body">
+                        <div class="gallery-grid">
+                            <div class="gallery-thumb">
+                                <img src="assets/images/banner.jpeg" alt="Langua Link platform overview">
+                                <span>Platform Banner</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/images/login_screen.jpeg" alt="Langua Link authentication screen">
+                                <span>Auth &amp; Login UI</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/images/live_chat.jpeg" alt="Langua Link real-time WebSocket chat">
+                                <span>Live WebSocket Chat</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/images/voice_setup_en.jpeg" alt="Langua Link English voice setup">
+                                <span>Voice Setup (EN)</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/images/voice_setup_hi.jpeg" alt="Langua Link Hindi voice setup">
+                                <span>Voice Setup (HI)</span>
+                            </div>
+                        </div>
+
+                        <div class="grid-2">
+                            <div>
+                                <h3>Engineering Problem &amp; Solution</h3>
+                                <p>
+                                    Built a real-time communication platform enabling cross-language collaboration with low-latency WebSocket messaging, RVC voice conversion, and English/Hindi speech-to-speech translation.
+                                </p>
+                            </div>
+                            <div>
+                                <h3>Technical Highlights</h3>
+                                <ul>
+                                    <li><strong>Backend &amp; Streaming:</strong> FastAPI async endpoints + bidirectional WebSockets for real-time chat &amp; audio transport.</li>
+                                    <li><strong>Voice Pipeline:</strong> Integrated RVC voice conversion with English &amp; Hindi language configuration flows.</li>
+                                    <li><strong>Auth &amp; Frontend:</strong> React client with authenticated session management.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project B: FightCam AI -->
+                <article id="fightcam-ai" class="artifact-box" style="margin-bottom: 2.5rem;" data-reveal>
+                    <div class="artifact-header">
+                        <span class="artifact-title">02. FightCam AI — Computer Vision Motion &amp; Action Detection</span>
+                        <span class="pill success">Python · OpenCV · MediaPipe</span>
+                    </div>
+                    <div class="artifact-body">
+                        <div class="grid-2" style="align-items: center;">
+                            <div>
+                                <div style="border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #090D16;">
+                                    <video controls muted playsinline preload="metadata" style="width: 100%; display: block; max-height: 320px;">
+                                        <source src="assets/fightcam.mp4" type="video/mp4">
+                                        Your browser does not support embedded video.
+                                    </video>
+                                </div>
+                            </div>
+                            <div>
+                                <h3>Real-Time Vision Pipeline &amp; Motion SDK</h3>
+                                <p>
+                                    Engineered a real-time computer vision system using Python, OpenCV, and MediaPipe to track pose/face landmarks, detect physical motion &amp; altercation patterns, and trigger low-latency automated alerts and PC game motion controls.
+                                </p>
+                                <ul>
+                                    <li>Real-time pose and landmark tracking via MediaPipe + OpenCV frame processing.</li>
+                                    <li>Action recognition logic translating body vectors into instant events/alerts.</li>
+                                    <li>Published as an open-source motion controller SDK on GitHub.</li>
+                                </ul>
+                                <a class="btn btn-outline-custom" href="https://github.com/imSushant2005/Fightcam-motion_controller_SDK_for_PC_games." target="_blank" rel="noopener">
+                                    <i data-feather="github"></i>View Source on GitHub
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project C: Snake Fusion -->
+                <article id="snake-fusion" class="artifact-box" style="margin-bottom: 2.5rem;" data-reveal>
+                    <div class="artifact-header">
+                        <span class="artifact-title">03. Snake Fusion — Cross-Platform Flutter Mobile Game</span>
+                        <span class="pill verified">Flutter · Dart · Mobile Engineering</span>
+                    </div>
+                    <div class="artifact-body">
+                        <div class="gallery-grid">
+                            <div class="gallery-thumb">
+                                <img src="assets/snake_fusion/main_menu.jpg" alt="Snake Fusion main menu">
+                                <span>Main Menu</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/snake_fusion/gameplay.jpg" alt="Snake Fusion gameplay screen">
+                                <span>Gameplay Loop</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/snake_fusion/leaderboard.jpg" alt="Snake Fusion leaderboard">
+                                <span>Leaderboard</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/snake_fusion/shop.jpg" alt="Snake Fusion shop screen">
+                                <span>In-App Shop</span>
+                            </div>
+                            <div class="gallery-thumb">
+                                <img src="assets/snake_fusion/settings.jpg" alt="Snake Fusion settings">
+                                <span>Settings</span>
+                            </div>
+                        </div>
+                        <p>
+                            Built a responsive, cross-platform mobile game from a single Flutter/Dart codebase — implementing smooth animation state management, progressive difficulty scaling, persistent score tracking/leaderboards, customizable settings, and an in-game shop UI.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- Additional College AI / Python Builds -->
+                <div class="section-header" style="margin-top: 3rem; margin-bottom: 2rem;" data-reveal>
+                    <span class="section-kicker">Additional College AI &amp; Backend Prototypes</span>
+                    <h3>Python, ML &amp; REST API Experiments</h3>
+                </div>
+
+                <div class="grid-3" data-reveal>
+                    <div class="card-custom">
+                        <span class="case-study-badge">NLP &amp; API</span>
+                        <h4>AI Support Chatbot</h4>
+                        <p style="font-size: 0.9rem;">
+                            Conversational support assistant using transformer intent classification and context memory served via a FastAPI backend with agent escalation support.
+                        </p>
+                        <div class="case-study-tags" style="margin-bottom: 0;">
+                            <span class="tag">Transformers</span>
+                            <span class="tag">HuggingFace</span>
+                            <span class="tag">FastAPI</span>
+                        </div>
+                    </div>
+
+                    <div class="card-custom">
+                        <span class="case-study-badge">ML &amp; Flask API</span>
+                        <h4>Medical Diagnosis Assistant</h4>
+                        <p style="font-size: 0.9rem;">
+                            Ensemble machine learning service combining XGBoost and Random Forest trained on symptom-disease datasets, exposed over a Flask REST endpoint.
+                        </p>
+                        <div class="case-study-tags" style="margin-bottom: 0;">
+                            <span class="tag">Scikit-learn</span>
+                            <span class="tag">XGBoost</span>
+                            <span class="tag">Flask</span>
+                        </div>
+                    </div>
+
+                    <div class="card-custom">
+                        <span class="case-study-badge">Deep Learning</span>
+                        <h4>Vision Recognition Engine</h4>
+                        <p style="font-size: 0.9rem;">
+                            Convolutional Neural Network (ResNet architecture with skip connections) and data augmentation pipeline for automated image classification.
+                        </p>
+                        <div class="case-study-tags" style="margin-bottom: 0;">
+                            <span class="tag">PyTorch</span>
+                            <span class="tag">CNN</span>
+                            <span class="tag">OpenCV</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -244,7 +409,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <div>&copy; <span data-current-year>2026</span> Sushant Rana. Technical PM Case Studies.</div>
+                <div>&copy; <span data-current-year>2026</span> Sushant Rana. Engineering &amp; Hackathon Case Studies.</div>
                 <div><a href="index.html" style="color: #94A3B8;">Back to Home</a></div>
             </div>
         </div>

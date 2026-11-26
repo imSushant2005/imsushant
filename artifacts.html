@@ -11,14 +11,14 @@
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Product Artifacts Vault | Sushant Rana Product Manager</title>
+    <title>Engineering Artifacts | Sushant Rana — DevOps &amp; Release Engineer</title>
     <meta name="description"
-        content="Interactive Product Management Artifacts Vault by Sushant Rana. PRDs, User Stories, RICE prioritization calculator, Roadmaps, Opportunity Solution Trees, and Release Notes.">
+        content="Engineering artifacts vault by Sushant Rana: release specifications, Copado CI/CD pipeline stages, 4-role RBAC permission matrix, Gherkin acceptance criteria, and release notes.">
     <link rel="canonical" href="https://imsushant2005.github.io/imsushant/artifacts.html">
     <meta property="og:type" content="article">
-    <meta property="og:title" content="PM Artifacts Vault — Sushant Rana">
+    <meta property="og:title" content="Engineering Artifacts Vault — Sushant Rana">
     <meta property="og:description"
-        content="Explore real PM artifacts including PRDs, user stories, RICE scoring calculators, and release documentation.">
+        content="Release specs, RBAC access control matrices, CI/CD pipeline gates, and deployment runbooks from real engineering delivery.">
     <meta property="og:url" content="https://imsushant2005.github.io/imsushant/artifacts.html">
     <meta property="og:image" content="https://imsushant2005.github.io/imsushant/images/myphoto.jpg">
     <meta name="twitter:card" content="summary_large_image">
@@ -68,150 +68,165 @@
         <section class="hero" aria-labelledby="artifacts-hero-title">
             <div class="container">
                 <div class="section-header" data-reveal style="max-width: 800px;">
-                    <span class="section-kicker">Interactive PM Vault</span>
-                    <h1 class="section-title" id="artifacts-hero-title">Product Artifacts & Specifications</h1>
+                    <span class="section-kicker">Engineering Artifacts Vault</span>
+                    <h1 class="section-title" id="artifacts-hero-title">Release Specifications, CI/CD Gates, &amp; RBAC Models</h1>
                     <p class="section-subtitle">
-                        Sample documentation, framework templates, PRD specs, interactive calculators, and user story maps demonstrating how I communicate requirements and align teams.
+                        Practical engineering documentation showing how I structure release specs, sandbox-to-production CI/CD pipelines, least-privilege RBAC matrices, and test acceptance criteria.
                     </p>
                 </div>
 
                 <!-- Tabbable Artifact Navigation -->
                 <div data-tab-group data-reveal>
                     <div class="tab-nav" role="tablist">
-                        <button class="tab-btn active" data-tab-target="prd-spec" role="tab" aria-selected="true"><i data-feather="file-text"></i> PRD Spec</button>
-                        <button class="tab-btn" data-tab-target="rice-calc" role="tab" aria-selected="false"><i data-feather="sliders"></i> RICE Calculator</button>
-                        <button class="tab-btn" data-tab-target="user-stories" role="tab" aria-selected="false"><i data-feather="check-square"></i> User Stories & AC</button>
-                        <button class="tab-btn" data-tab-target="roadmap-view" role="tab" aria-selected="false"><i data-feather="map"></i> Outcome Roadmap</button>
+                        <button class="tab-btn active" data-tab-target="release-spec" role="tab" aria-selected="true"><i data-feather="file-text"></i> Release Spec</button>
+                        <button class="tab-btn" data-tab-target="cicd-pipeline" role="tab" aria-selected="false"><i data-feather="sliders"></i> CI/CD Pipeline</button>
+                        <button class="tab-btn" data-tab-target="user-stories" role="tab" aria-selected="false"><i data-feather="check-square"></i> Acceptance Criteria</button>
+                        <button class="tab-btn" data-tab-target="rbac-matrix" role="tab" aria-selected="false"><i data-feather="shield"></i> RBAC Access Model</button>
                         <button class="tab-btn" data-tab-target="release-notes" role="tab" aria-selected="false"><i data-feather="tag"></i> Release Notes</button>
                     </div>
 
-                    <!-- TAB 1: PRD SPEC -->
-                    <div id="prd-spec" class="tab-pane active" role="tabpanel">
+                    <!-- TAB 1: RELEASE SPEC -->
+                    <div id="release-spec" class="tab-pane active" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">PRD-2026-004: Agentic CRM Lead Enrichment & Access Delegation</span>
-                                <span class="pill success"><i data-feather="check-circle"></i>Status: Approved</span>
+                                <span class="artifact-title">REL-2026-004: CRM Recruitment Workflow — Sandbox to Production Release</span>
+                                <span class="pill success"><i data-feather="check-circle"></i>Release Ready</span>
                             </div>
                             <div class="artifact-body">
-                                <h3>1. Document Meta</h3>
+                                <h3>1. Release Metadata</h3>
                                 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; background: var(--bg-alt); padding: 1rem; border-radius: var(--radius-sm);">
-                                    <div><strong>Author:</strong> Sushant Rana</div>
-                                    <div><strong>Target Sprint:</strong> Sprint 24 (Q2 2026)</div>
-                                    <div><strong>Target Platform:</strong> Salesforce CRM</div>
+                                    <div><strong>Owner:</strong> Sushant Rana</div>
+                                    <div><strong>Jira Cycle:</strong> Sprint 24 (Q2 2026)</div>
+                                    <div><strong>Target Env:</strong> Production CRM</div>
                                 </div>
 
-                                <h3>2. Problem Statement</h3>
+                                <h3>2. Release Scope &amp; Change Summary</h3>
                                 <p>
-                                    Sales teams lose ~4.5 hours per week manually researching client leads and cross-referencing permission profiles across 3 international client databases.
+                                    Deploys the 5-stage recruitment pipeline with automated stage transitions and 4-role RBAC permission enforcement. Scope includes workflow automation rules, field-level permission sets, and API endpoint payload updates.
                                 </p>
 
-                                <h3>3. Business Goals & Success Metrics</h3>
+                                <h3>3. Go / No-Go Release Gates</h3>
                                 <ul>
-                                    <li><strong>Primary Metric:</strong> Reduce manual lead entry time by 50%.</li>
-                                    <li><strong>Secondary Metric:</strong> Zero privilege escalation vulnerabilities during role handoffs.</li>
+                                    <li><strong>Gate 1 (Security):</strong> All 4 role permission sets verified in Full Sandbox with zero privilege escalation paths.</li>
+                                    <li><strong>Gate 2 (Workflow Integrity):</strong> 5-stage pipeline transitions verified end-to-end with duplicate prevention active.</li>
+                                    <li><strong>Gate 3 (Traceability):</strong> Every commit mapped to an approved Jira ticket with UAT sign-off attached.</li>
                                 </ul>
 
-                                <h3>4. User Flow & Technical Scope</h3>
+                                <h3>4. Deployment Sequence &amp; Rollback Plan</h3>
                                 <p>
-                                    Lead Record Ingestion $\rightarrow$ Agentforce AI Enrichment $\rightarrow$ Profile Permission Check $\rightarrow$ Auto Assignment to Account Executive.
+                                    <strong>Promotion Flow:</strong> Feature Branch Commit → Dev Sandbox → Full Sandbox Regression &amp; RBAC Audit → UAT Sign-off → Production Promotion.<br>
+                                    <strong>Rollback Plan:</strong> Revert metadata deployment via Copado pipeline to prior-validated sandbox snapshot and notify client stakeholders via Jira incident log.
                                 </p>
                             </div>
                         </article>
                     </div>
 
-                    <!-- TAB 2: RICE CALCULATOR -->
-                    <div id="rice-calc" class="tab-pane" role="tabpanel">
-                        <div class="rice-calculator">
-                            <h3 style="margin-bottom: 0.5rem;">Interactive RICE Score Calculator</h3>
-                            <p style="font-size: 0.9375rem; color: var(--text-muted); margin-bottom: 1.5rem;">
-                                Test feature prioritization parameters in real time. (RICE = Reach × Impact × Confidence % / Effort)
-                            </p>
-
-                            <div class="rice-grid">
-                                <div class="rice-input-group">
-                                    <label for="rice-reach">Reach (Users/Mo)</label>
-                                    <input type="number" id="rice-reach" value="1000" min="0">
-                                </div>
-                                <div class="rice-input-group">
-                                    <label for="rice-impact">Impact (0.5 to 3.0)</label>
-                                    <input type="number" id="rice-impact" value="2.0" step="0.5" min="0.5" max="3">
-                                </div>
-                                <div class="rice-input-group">
-                                    <label for="rice-confidence">Confidence (%)</label>
-                                    <input type="number" id="rice-confidence" value="80" min="10" max="100">
-                                </div>
-                                <div class="rice-input-group">
-                                    <label for="rice-effort">Effort (Person-Wks)</label>
-                                    <input type="number" id="rice-effort" value="2" min="0.5">
-                                </div>
+                    <!-- TAB 2: CI/CD PIPELINE -->
+                    <div id="cicd-pipeline" class="tab-pane" role="tabpanel">
+                        <article class="artifact-box">
+                            <div class="artifact-header">
+                                <span class="artifact-title">CI/CD Pipeline Definition — Copado Salesforce DevOps</span>
+                                <span class="pill success"><i data-feather="check-circle"></i>Copado Certified</span>
                             </div>
-
-                            <div class="rice-output">
-                                <div>
-                                    <span style="font-size: 0.8125rem; color: #94A3B8; display: block;">CALCULATED RICE SCORE</span>
-                                    <strong style="font-size: 1.125rem;">Priority Index Result</strong>
+                            <div class="artifact-body">
+                                <h3>Sandbox-to-Production Promotion Gates</h3>
+                                <p>Standard release pipeline structure used for cloud CRM feature delivery across sandbox, UAT, and production environments.</p>
+                                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                                    <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse; border: 1px solid var(--border);">
+                                        <thead style="background: var(--bg-alt);">
+                                            <tr>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">#</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Stage</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Environment</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Gate Criteria</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr><td style="padding: 0.75rem; border: 1px solid var(--border);">1</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Feature Branch Commit</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Dev Sandbox</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Git PR reviewed, unit tests pass</td></tr>
+                                            <tr><td style="padding: 0.75rem; border: 1px solid var(--border);">2</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Integration Validation</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Full Sandbox</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Integration checks pass; zero regression errors</td></tr>
+                                            <tr><td style="padding: 0.75rem; border: 1px solid var(--border);">3</td><td style="padding: 0.75rem; border: 1px solid var(--border);">RBAC &amp; Permission Audit</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Full Sandbox</td><td style="padding: 0.75rem; border: 1px solid var(--border);">All 4 roles validated; least-privilege verified</td></tr>
+                                            <tr><td style="padding: 0.75rem; border: 1px solid var(--border);">4</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Stakeholder UAT Sign-off</td><td style="padding: 0.75rem; border: 1px solid var(--border);">UAT Sandbox</td><td style="padding: 0.75rem; border: 1px solid var(--border);">Client approval logged; Jira ticket ready</td></tr>
+                                            <tr><td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700; color: var(--accent);">5</td><td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700; color: var(--accent);">Production Promotion</td><td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700; color: var(--accent);">Production</td><td style="padding: 0.75rem; border: 1px solid var(--border); font-weight: 700; color: var(--accent);">All gates passed; rollback snapshot ready</td></tr>
+                                        </tbody>
+                                    </table>
                                 </div>
-                                <div class="rice-score-val" id="rice-score-display">800.0</div>
+                                <h3>Rollback Procedure</h3>
+                                <p>On production regression: revert metadata via Copado pipeline to prior-validated snapshot, update Jira release ticket status, and execute root-cause review within 24 hours.</p>
                             </div>
-                        </div>
+                        </article>
                     </div>
 
-                    <!-- TAB 3: USER STORIES -->
+                    <!-- TAB 3: ACCEPTANCE CRITERIA -->
                     <div id="user-stories" class="tab-pane" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">User Stories & Acceptance Criteria Library</span>
+                                <span class="artifact-title">Engineering Test &amp; Acceptance Criteria Library</span>
                             </div>
                             <div class="artifact-body">
                                 <div style="background: var(--bg-alt); padding: 1.5rem; border-radius: var(--radius); border: 1px solid var(--border); margin-bottom: 1.5rem;">
-                                    <span class="pill verified" style="margin-bottom: 0.75rem;">US-201: Role-Based Scorecard Visibility</span>
-                                    <h4 style="margin-top: 0.5rem;">As an Interviewer, I want to submit structured scorecards without seeing salary data, so that interview bias is minimized.</h4>
+                                    <span class="pill verified" style="margin-bottom: 0.75rem;">TEST-201: Field-Level RBAC Masking</span>
+                                    <h4 style="margin-top: 0.5rem;">Enforce least-privilege visibility on sensitive candidate compensation fields for the Interviewer role.</h4>
                                     <hr style="margin: 1rem 0; border-color: var(--border);">
-                                    <h5>Acceptance Criteria (Gherkin Format):</h5>
+                                    <h5>Verification Criteria (Gherkin Format):</h5>
                                     <ul style="font-size: 0.9375rem;">
-                                        <li><strong>Given</strong> an interviewer is logged in with profile `Standard_Interviewer`,</li>
-                                        <li><strong>When</strong> they view candidate record `CR-8829`,</li>
-                                        <li><strong>Then</strong> the `Expected_Salary` field MUST be masked and read-only.</li>
+                                        <li><strong>Given</strong> a user is authenticated with profile `Standard_Interviewer`,</li>
+                                        <li><strong>When</strong> they query or open candidate record `CR-8829` via UI or REST API,</li>
+                                        <li><strong>Then</strong> `Expected_Salary` MUST be masked/omitted while structured scorecard submission remains enabled.</li>
                                     </ul>
                                 </div>
                             </div>
                         </article>
                     </div>
 
-                    <!-- TAB 4: ROADMAP -->
-                    <div id="roadmap-view" class="tab-pane" role="tabpanel">
+                    <!-- TAB 4: RBAC ACCESS MODEL -->
+                    <div id="rbac-matrix" class="tab-pane" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">Outcome-Oriented Product Roadmap (Now / Next / Later)</span>
+                                <span class="artifact-title">RBAC Permission Model — Enterprise Recruitment CRM</span>
+                                <span class="pill verified"><i data-feather="shield"></i>Least Privilege</span>
                             </div>
                             <div class="artifact-body">
-                                <div class="grid-3">
-                                    <div style="background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); border-top: 3px solid var(--accent);">
-                                        <h4 style="color: var(--accent);">NOW (Q1-Q2 2026)</h4>
-                                        <p style="font-size: 0.875rem;">Focus: Core discovery & CRM role security</p>
-                                        <ul style="font-size: 0.875rem; padding-left: 1rem; margin-top: 0.75rem;">
-                                            <li>BhojFlow AI MVP Launch</li>
-                                            <li>Salesforce 5-Stage Recruitment Workflow</li>
-                                            <li>QRCraft Analytics Core</li>
-                                        </ul>
-                                    </div>
-                                    <div style="background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); border-top: 3px solid #D97706;">
-                                        <h4 style="color: #D97706;">NEXT (Q3 2026)</h4>
-                                        <p style="font-size: 0.875rem;">Focus: AI-assisted automation</p>
-                                        <ul style="font-size: 0.875rem; padding-left: 1rem; margin-top: 0.75rem;">
-                                            <li>Agentforce AI Lead Enrichment</li>
-                                            <li>QRCraft Custom SSL Domains</li>
-                                        </ul>
-                                    </div>
-                                    <div style="background: var(--bg-alt); padding: 1.25rem; border-radius: var(--radius); border-top: 3px solid var(--text-soft);">
-                                        <h4 style="color: var(--text-soft);">LATER (Q4+ 2026)</h4>
-                                        <p style="font-size: 0.875rem;">Focus: Enterprise scale</p>
-                                        <ul style="font-size: 0.875rem; padding-left: 1rem; margin-top: 0.75rem;">
-                                            <li>Multi-region Cloud Deployments</li>
-                                            <li>Predictive Churn ML Engine</li>
-                                        </ul>
-                                    </div>
+                                <h3>4-Role Access Control Matrix</h3>
+                                <p>Role-based access design implemented to separate intake, review, approval, and administrative governance responsibilities:</p>
+                                <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+                                    <table style="width: 100%; font-size: 0.875rem; border-collapse: collapse; border: 1px solid var(--border);">
+                                        <thead style="background: var(--bg-alt);">
+                                            <tr>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Role</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Object Access</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Field-Level Security</th>
+                                                <th style="padding: 0.75rem; border: 1px solid var(--border);">Permitted Operations</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Recruiter</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Read/Write: Candidates, Interviews</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Full candidate &amp; offer fields</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Intake, scheduling, offer creation</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Hiring Manager</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Read/Write: Scorecards, Approvals</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Salary read-only; no edit</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Review feedback, stage sign-off</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Interviewer</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Read-Only: Candidate Resumes</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>Compensation fields masked</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Submit structured scorecard only</td>
+                                            </tr>
+                                            <tr>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);"><strong>System Admin</strong></td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Global Config &amp; Audit Logs</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">All fields (audited)</td>
+                                                <td style="padding: 0.75rem; border: 1px solid var(--border);">Permission sets, role hierarchy, audit logs</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
                                 </div>
+                                <p style="font-size: 0.875rem; color: var(--text-muted);">Every permission set is tested in Full Sandbox prior to production release to eliminate accidental privilege escalation.</p>
                             </div>
                         </article>
                     </div>
@@ -220,14 +235,14 @@
                     <div id="release-notes" class="tab-pane" role="tabpanel">
                         <article class="artifact-box">
                             <div class="artifact-header">
-                                <span class="artifact-title">Release Notes v2.4.0 — Techventivesolutions CRM Platform</span>
+                                <span class="artifact-title">Release Notes v2.4.0 — Techventive Solutions CRM Platform</span>
                             </div>
                             <div class="artifact-body">
-                                <h3>Release Highlights</h3>
+                                <h3>Deployment Highlights</h3>
                                 <ul>
-                                    <li><strong>[New Feature]</strong> Automated recruitment stage transitions with role-based validation.</li>
-                                    <li><strong>[Performance]</strong> Reduced API payload latency by 35% on candidate search.</li>
-                                    <li><strong>[Security]</strong> Audited Salesforce permission sets to enforce principle of least privilege.</li>
+                                    <li><strong>[Workflow]</strong> Automated 5-stage recruitment pipeline transitions with role-based validation guards.</li>
+                                    <li><strong>[Integration]</strong> Optimized candidate search API query filters and payload handling.</li>
+                                    <li><strong>[Security]</strong> Audited permission sets across 4 user roles to enforce least-privilege field access.</li>
                                 </ul>
                             </div>
                         </article>
@@ -242,7 +257,7 @@
     <footer class="site-footer">
         <div class="container">
             <div class="footer-bottom">
-                <div>&copy; <span data-current-year>2026</span> Sushant Rana. PM Artifacts Vault.</div>
+                <div>&copy; <span data-current-year>2026</span> Sushant Rana. Engineering Artifacts Vault.</div>
                 <div><a href="index.html" style="color: #94A3B8;">Back to Home</a></div>
             </div>
         </div>

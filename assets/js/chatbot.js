@@ -1,50 +1,30 @@
 /**
- * AI Portfolio Chatbot v3.0 — Sushant Rana
- * Features:
- *  ✓ Cartoon avatar with animated expressions
- *  ✓ Dynamic light / dark theme detection + manual toggle
- *  ✓ Storytelling onboarding (greeting delay + chip reveal)
- *  ✓ Fuzzy keyword matching with rich knowledge base (100% resume-verified)
- *  ✓ Typewriter effect for bot responses
- *  ✓ Inline metric chips for emphasis
- *  ✓ Quick-chip topic shortcuts
- *  ✓ Auto-nudge tooltip on first visit
- *  ✓ Reduced-motion support
- *  ✓ Keyboard accessible (Enter send, Escape close)
+ * AI Portfolio Chatbot v4.0 — Sushant Rana
+ * Software Engineer | DevOps, Release & Cloud Workflows
  */
 (function () {
     "use strict";
 
     /* ── Helpers ─────────────────────────────────────────────────── */
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const $ = (sel, ctx = document) => ctx.querySelector(sel);
-    const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
     /* ── Cartoon Face SVG ────────────────────────────────────────── */
     const AVATAR_SVG = `
         <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
-          <!-- Head -->
           <rect x="14" y="10" width="52" height="48" rx="20" fill="#EEF2FF"/>
-          <!-- Antenna -->
           <rect x="37" y="2" width="6" height="12" rx="3" fill="#818CF8"/>
           <circle cx="40" cy="2" r="4" fill="#4F46E5"/>
-          <!-- Eyes -->
           <rect class="pf-eye-l" x="22" y="24" width="12" height="14" rx="6" fill="#4F46E5"/>
           <rect class="pf-eye-r" x="46" y="24" width="12" height="14" rx="6" fill="#4F46E5"/>
-          <!-- Eye shine -->
           <circle cx="26" cy="28" r="3" fill="white"/>
           <circle cx="50" cy="28" r="3" fill="white"/>
-          <!-- Mouth — smile -->
           <path class="pf-mouth" d="M28 44 Q40 54 52 44" stroke="#4F46E5" stroke-width="3" stroke-linecap="round" fill="none"/>
-          <!-- Ears / side panels -->
           <rect x="4" y="22" width="12" height="20" rx="6" fill="#C7D2FE"/>
           <rect x="64" y="22" width="12" height="20" rx="6" fill="#C7D2FE"/>
-          <!-- Blush cheeks -->
           <ellipse cx="24" cy="46" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.6"/>
           <ellipse cx="56" cy="46" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.6"/>
         </svg>`;
 
-    /* Smaller version for message rows */
     const AVATAR_MINI = `
         <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" fill="none">
           <rect x="14" y="10" width="52" height="48" rx="20" fill="#EEF2FF"/>
@@ -57,94 +37,104 @@
           <ellipse cx="56" cy="46" rx="6" ry="3.5" fill="#FDA4AF" opacity="0.6"/>
         </svg>`;
 
-    /* ── Knowledge Base (resume-verified) ───────────────────────── */
+    /* ── Knowledge Base (SWE / DevOps / Release Engineering) ─────── */
     const KB = {
         greetings: [
-            `👋 Hey there! I'm <strong>Aria</strong>, Sushant's AI portfolio assistant.<br>I'm here to help you explore his work, skills, and how to reach him. What would you like to know?`,
-            `Hi! I'm <strong>Aria</strong>, Sushant's AI sidekick. 🤖✨<br>I can tell you all about his PM experience, projects, and certifications. What's on your mind?`,
+            `👋 Hey there! I'm <strong>Aria</strong>, Sushant's AI engineering assistant.<br>Ask me about his Software Engineering experience, CI/CD &amp; release workflows, hackathon builds, certifications, or active DevOps upskilling!`,
+            `Hi! I'm <strong>Aria</strong>. 🤖⚡<br>I can walk you through Sushant's engineering stack, Copado DevOps work, college/hackathon projects, and what he's learning next. What would you like to explore?`,
         ],
         chips: [
-            { label: "💼 About Sushant", key: "about" },
-            { label: "🗂 Case Studies",   key: "projects" },
-            { label: "📋 PM Artifacts",   key: "artifacts" },
-            { label: "🤖 AI Workflow",    key: "ai" },
+            { label: "👨‍💻 About Sushant", key: "about" },
+            { label: "🛠️ Skills & Stack", key: "skills" },
+            { label: "📈 Learning & Goals", key: "learning" },
+            { label: "🗂 Engineering Work", key: "projects" },
+            { label: "🚀 Hackathons & Builds", key: "hackathons" },
+            { label: "⚙️ DevOps Artifacts", key: "artifacts" },
             { label: "🏅 Certifications", key: "certs" },
-            { label: "📧 Contact",        key: "contact" },
-            { label: "📄 Resume",         key: "resume" },
-            { label: "🔍 Why hire?",      key: "hire" },
+            { label: "🎯 Why Hire?", key: "hire" },
+            { label: "📄 Resume", key: "resume" },
+            { label: "📧 Contact", key: "contact" },
         ],
         responses: {
             about: {
-                text: `Sushant is a <strong>Technical Product Manager</strong> based in Noida, India.\n\nHe bridges the gap between customer discovery, engineering execution, and AI-assisted delivery:\n\n<chip>🏢 Assistant PM @ Techventivesolutions</chip><chip>📦 3 International Accounts</chip><chip>🚀 Solo Founder of BhojFlow</chip>\n\nHe holds a B.Tech in Computer Science (Cybersecurity Specialization) from COER University.`,
+                text: `Sushant Rana is a <strong>Software Engineer</strong> based in Noida, Uttar Pradesh, India, targeting <strong>Software Engineer, Associate DevOps, Release Engineer, and Cloud &amp; Application Support</strong> roles (0–2 YOE).\n\n<chip>🏢 SWE @ Techventive Solutions</chip><chip>🌍 3 Concurrent Client Accounts</chip><chip>🛡️ Cybersecurity B.Tech</chip>\n\nHe holds a B.Tech in CSE with Cybersecurity Specialization from COER University (2022–2026) and brings hands-on experience in CI/CD release workflows, Git, Jira, APIs, and RBAC.`,
             },
             experience: {
-                text: `Sushant's current role:\n\n<strong>Assistant Product Manager (Functional)</strong>\n<em>Techventivesolutions, Noida — Feb 2026–Present</em>\n\n• Owns product discovery & PRD definitions for <chip>3 international client accounts</chip>\n• Aligns sprint backlogs with client commitments & engineering capacity\n• Launched AI web app from concept to production as solo founder\n\n<strong>Software Engineer</strong> — Nov 2025–Feb 2026\n• Built Salesforce CRM features for international clients\n• Gained deep Salesforce API & cloud architecture fluency`,
+                text: `Sushant's current industry experience:\n\n<strong>Software Engineer</strong>\n<em>Techventive Solutions Pvt. Ltd. — Dehradun, India (Nov 2025 – Present)</em>\n\n• Executes <strong>sandbox-to-production release readiness</strong> &amp; CI/CD workflows across <chip>3 concurrent international client accounts</chip>\n• Tracks sprint deliverables in <strong>Jira</strong> within Agile/Scrum cycles &amp; maintains <strong>Git</strong> version history\n• Builds cloud-based application features, database workflows &amp; API integrations\n• Designs &amp; audits <strong>RBAC / least-privilege</strong> access controls across multi-role client platforms`,
             },
             projects: {
-                text: `Sushant has 3 documented PM case studies:\n\n🌊 <strong>BhojFlow</strong> — Solo-founded AI Web App\n• <chip>25+ customer interviews</chip> with restaurant owners\n• Built MVP with AI-assisted engineering\n\n📟 <strong>QRCraft</strong> — SaaS QR Code Platform\n• Grew to <chip>50+ active users</chip> & <chip>500+ QR codes</chip>\n\n🏢 <strong>Salesforce Recruitment System</strong>\n• <chip>4 user roles</chip>, <chip>5-stage workflow</chip> replacing manual hiring\n\n<a href="projects.html">→ Read full case studies</a>`,
+                text: `Sushant's production &amp; engineering case studies:\n\n🌊 <strong>BhojFlow</strong> — Solo-Built AI Web App\n• Balanced scalability, reliability &amp; cloud cost from architecture to live MVP; iterated from user feedback\n\n📟 <strong>QRCraft</strong> — SaaS QR Platform\n• Supported platform serving <chip>50+ active users</chip> &amp; <chip>500+ generated QR codes</chip>; collaborated on infrastructure trade-offs\n\n🏢 <strong>Enterprise Recruitment Management System</strong>\n• <chip>5-stage pipeline</chip> + <chip>4-role RBAC</chip> least-privilege model reducing duplicate records\n\n<a href="projects.html">→ Explore all case studies &amp; hackathon builds</a>`,
+            },
+            hackathons: {
+                text: `Sushant has built hands-on college &amp; hackathon projects across full-stack, computer vision, and mobile:\n\n🎙️ <strong>Langua Link</strong> — Real-time cross-language voice/chat app (<chip>FastAPI</chip> <chip>WebSockets</chip> <chip>React</chip> <chip>RVC</chip>)\n\n🥊 <strong>FightCam AI</strong> — Real-time CV action detection (<chip>OpenCV</chip> <chip>MediaPipe</chip> <chip>Python</chip>) with live video demo &amp; GitHub SDK\n\n🐍 <strong>Snake Fusion</strong> — Cross-platform mobile game (<chip>Flutter</chip> <chip>Dart</chip>) with shop, leaderboard &amp; settings\n\n🤖 Plus ML/API builds: AI Support Chatbot (Transformers/FastAPI), Medical Diagnosis Assistant (XGBoost/Flask), Vision Engine (PyTorch).\n\n<a href="projects.html#hackathon-projects">→ View screenshots, video demo &amp; GitHub links</a>`,
             },
             artifacts: {
-                text: `Sushant's PM Artifacts Vault includes:\n\n📄 <strong>PRD Spec</strong> — Structured docs with problem statements, goals & acceptance criteria\n\n🧮 <strong>RICE Calculator</strong> — Interactive feature scoring tool\n\n✅ <strong>User Stories & Gherkin AC</strong> — Engineering-ready acceptance criteria\n\n🗺 <strong>Now/Next/Later Roadmap</strong> — Outcome-oriented product planning\n\n📦 <strong>Release Notes</strong> — Multi-stakeholder handoff documentation\n\n<a href="artifacts.html">→ Open Interactive Vault</a>`,
+                text: `Sushant's <strong>Engineering Artifacts Vault</strong> showcases real delivery documentation:\n\n📄 <strong>Release Spec (REL-2026-004)</strong> — Deployment scope, go/no-go gates &amp; rollback plans\n\n⚙️ <strong>Copado CI/CD Pipeline</strong> — 5-stage promotion gates from Dev Sandbox to Production\n\n🛡️ <strong>RBAC Access Matrix</strong> — 4-role least-privilege model with field-level salary masking\n\n✅ <strong>Gherkin Acceptance Criteria</strong> — Edge-case test specs for sprint verification\n\n📦 <strong>Release Notes</strong> — Clear handoff documentation for international clients\n\n<a href="artifacts.html">→ Open Engineering Artifacts Vault</a>`,
             },
             ai: {
-                text: `Sushant runs an <strong>AI-First PM Workflow</strong> to achieve 10x execution speed:\n\n🤖 <strong>Claude 3.5 Sonnet</strong> — Customer research synthesis & OSTs\n⚡ <strong>Cursor + GitHub Copilot</strong> — Rapid prototyping & MVPs\n💬 <strong>ChatGPT 4o</strong> — PRD drafts & edge-case acceptance criteria\n🔮 <strong>Prompt Engineering</strong> — Competitive analysis automation\n\n<a href="ai-workflow.html">→ Explore AI Workflow</a>`,
+                text: `Sushant uses an <strong>AI-Assisted Engineering Workflow</strong> to deliver faster without compromising security or code quality:\n\n💻 <strong>GitHub Copilot</strong> — Feature implementation, unit test scaffolding &amp; PR prep\n⚡ <strong>Cursor &amp; Claude</strong> — API prototyping, debugging &amp; edge-case verification\n🚀 <strong>Copado DevOps</strong> — Branch-based CI/CD deployments &amp; sandbox-to-prod promotion\n📝 <strong>Prompt Engineering</strong> — Structured release notes &amp; Gherkin test specs\n\n<a href="ai-workflow.html">→ Explore AI Engineering Workflow</a>`,
             },
             certs: {
-                text: `Sushant holds two official certifications:\n\n🏅 <strong>Salesforce Certified Agentforce Specialist</strong> (2025)\nValidates expertise in AI-powered CRM agent deployment\n\n🏅 <strong>Copado Salesforce DevOps Certified</strong> (2026)\nValidates end-to-end CI/CD pipeline management for Salesforce\n\n<a href="resume.html">→ View full resume</a>`,
-            },
-            hire: {
-                text: `Here's the case for hiring Sushant:\n\n<chip>🎯 Customer Obsessed</chip> — Interviewed 25+ restaurant owners before writing a single spec\n<chip>🤖 AI-First</chip> — Uses Cursor, Claude, Copilot to ship 10x faster\n<chip>🔐 Security Mindset</chip> — Cybersecurity engineering roots inform every data & permission decision\n<chip>📋 Documented Thinking</chip> — PRDs, RICE, User Stories all verified in Artifacts Vault\n<chip>🌍 Enterprise Delivery</chip> — Managing 3 international client accounts simultaneously\n\n<a href="contact.html">→ Get in touch now</a>`,
-            },
-            contact: {
-                text: `You can reach Sushant at:\n\n📧 <strong>Email:</strong> <a href="mailto:sushantrana2005@gmail.com">sushantrana2005@gmail.com</a>\n\n💼 <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/sushantrana05" target="_blank" rel="noopener">linkedin.com/in/sushantrana05</a>\n\n🐙 <strong>GitHub:</strong> <a href="https://github.com/imSushant2005" target="_blank" rel="noopener">github.com/imSushant2005</a>\n\n📍 Based in Noida, UP — Open to Remote & Hybrid roles\n\n<a href="contact.html">→ Use the contact form</a>`,
-            },
-            resume: {
-                text: `View or download Sushant's resume:\n\n📄 <a href="resume.html">View Interactive Web Resume</a>\n\n⬇️ <a href="assets/Sushant_Rana.pdf" download>Download PDF Resume</a>\n\nIt covers his current role as APM at Techventivesolutions, BhojFlow, QRCraft, and his certifications.`,
-            },
-            salesforce: {
-                text: `Sushant has deep Salesforce CRM expertise:\n\n• Profile & Permission Set Architecture (Role-Based Access)\n• Workflow Automation & Approval Processes\n• CRM Data Handling & Integration\n• <chip>Agentforce Specialist Certified</chip>\n• <chip>Copado DevOps Certified</chip>\n\nHe designed the Recruitment Management System with <chip>4 user roles</chip> and a <chip>5-stage workflow</chip> at Techventivesolutions.`,
-            },
-            bhojflow: {
-                text: `<strong>BhojFlow</strong> is Sushant's solo-founded AI web application for restaurant management.\n\n🔍 <strong>Discovery:</strong> Conducted <chip>25+ qualitative interviews</chip> with restaurant owners to uncover operational pain points\n\n📊 <strong>Prioritization:</strong> Applied RICE scoring — AI Demand Forecaster scored <chip>600.0 RICE</chip>\n\n🚀 <strong>Execution:</strong> Solo-built MVP from concept to production using Cursor & Claude 3.5\n\n<a href="projects.html#bhojflow">→ Read full case study</a>`,
-            },
-            qrcraft: {
-                text: `<strong>QRCraft</strong> is a B2B SaaS QR Code Management platform at Techventivesolutions.\n\n📈 Grew to <chip>50+ active users</chip> generating <chip>500+ custom QR codes</chip>\n\nSushant owned:\n• MoSCoW backlog prioritization\n• Technical trade-off decisions\n• Feature definition & engineering handoffs\n\n<a href="projects.html">→ View case study</a>`,
-            },
-            insights: {
-                text: `Sushant writes about product management on the Insights page:\n\n📝 Building AI Products: Discovery to MVP\n📝 Lessons from 25+ Customer Interviews\n📝 Writing Better PRDs for Salesforce\n📝 How AI Changes PM Workflows in 2026\n\nHe also critiques products like Stripe, Linear, and Notion, and recommends Marty Cagan, Teresa Torres & Melissa Perri.\n\n<a href="insights.html">→ Read PM Insights</a>`,
-            },
-            location: {
-                text: `Sushant is based in <strong>Noida, Uttar Pradesh, India</strong>.\n\nHe is open to:\n• 🌐 Remote positions\n• 🏙 Hybrid roles\n• ✈️ Relocation for the right opportunity\n\n📧 Contact: <a href="mailto:sushantrana2005@gmail.com">sushantrana2005@gmail.com</a>`,
+                text: `Sushant holds two industry certifications:\n\n🏅 <strong>Copado Salesforce DevOps Certified</strong> (2026)\nValidates CI/CD pipeline orchestration, Git branching, and release deployment practices\n\n🏅 <strong>Salesforce Certified Agentforce Specialist</strong> (2025)\nValidates cloud CRM automation and AI agent configuration\n\n<a href="resume.html">→ View credentials on Resume</a>`,
             },
             skills: {
-                text: `Sushant's core PM & technical skillset:\n\n<strong>Product & Strategy</strong>\n<chip>Product Discovery</chip><chip>PRD Writing</chip><chip>Roadmapping</chip><chip>User Story Mapping</chip><chip>RICE / MoSCoW</chip>\n\n<strong>Enterprise CRM</strong>\n<chip>Salesforce CRM</chip><chip>Role-Based Access</chip><chip>Agentforce</chip><chip>Copado DevOps</chip>\n\n<strong>AI & Engineering</strong>\n<chip>Claude 3.5</chip><chip>Cursor</chip><chip>GitHub Copilot</chip><chip>Python</chip><chip>Agile/Scrum</chip>`,
+                text: `Sushant separates <strong>production-practiced skills</strong> from <strong>active hands-on ramp-up</strong>:\n\n<strong>Production-Practiced Core:</strong>\n<chip>Python</chip><chip>Git &amp; GitHub</chip><chip>CI/CD &amp; Release Workflows</chip><chip>Jira / Agile Scrum</chip><chip>APIs &amp; Integrations</chip><chip>Databases</chip><chip>RBAC / Least Privilege</chip><chip>Cybersecurity</chip>\n\n<strong>Actively Practicing (Hands-On Ramp-Up):</strong>\n<chip>Linux</chip><chip>AWS</chip><chip>Docker</chip><chip>Jenkins</chip>\n\n<em>Note: Linux, AWS, Docker &amp; Jenkins are active upskilling areas — not claimed as production ownership at Techventive Solutions.</em>`,
+            },
+            learning: {
+                text: `Sushant's <strong>Learning Roadmap &amp; Future Engineering Goals</strong>:\n\n🔧 <strong>Currently Ramping Up (Hands-On Labs):</strong>\n• <chip>Linux</chip> CLI, permissions, systemd &amp; shell scripting\n• <chip>AWS</chip> core cloud services (IAM, EC2, S3, VPC basics)\n• <chip>Docker</chip> containerizing Python/FastAPI apps\n• <chip>Jenkins</chip> automated build &amp; test pipelines\n\n🎯 <strong>Target Roles (0–2 YOE):</strong>\nSoftware Engineer · Associate DevOps Engineer · Release Engineer · Cloud &amp; Application Support\n\n🚀 <strong>Long-Term Goal:</strong> Grow from release &amp; CRM delivery into full-stack Cloud Infrastructure, CI/CD Automation &amp; SRE ownership.\n\n<a href="about.html#learning-roadmap">→ See full Learning Roadmap</a>`,
+            },
+            hire: {
+                text: `Why Sushant is strong hiring material for 0–2 YOE SWE / DevOps / Release roles:\n\n<chip>🚀 Real Release Discipline</chip> Manages sandbox-to-prod CI/CD gates across 3 international accounts\n<chip>🛡️ Security-First Mindset</chip> Cybersecurity B.Tech + RBAC/least-privilege implementation experience\n<chip>🏅 Copado DevOps Certified</chip> Proven release &amp; version-control workflow fluency\n<chip>🔨 Proven Builder</chip> Solo-shipped BhojFlow MVP + built Langua Link, FightCam AI &amp; Snake Fusion\n<chip>📈 High Learning Velocity</chip> Actively building hands-on depth in Linux, AWS, Docker &amp; Jenkins\n\n<a href="contact.html">→ Reach out to schedule an interview</a>`,
+            },
+            contact: {
+                text: `Connect directly with Sushant:\n\n📧 <strong>Email:</strong> <a href="mailto:sushantrana2005@gmail.com">sushantrana2005@gmail.com</a>\n\n💼 <strong>LinkedIn:</strong> <a href="https://linkedin.com/in/sushantrana05" target="_blank" rel="noopener">linkedin.com/in/sushantrana05</a>\n\n🐙 <strong>GitHub:</strong> <a href="https://github.com/imSushant2005" target="_blank" rel="noopener">github.com/imSushant2005</a>\n\n📍 Noida, Uttar Pradesh, India — Open to Remote, Hybrid &amp; On-site roles\n\n<a href="contact.html">→ Open Contact Form</a>`,
+            },
+            resume: {
+                text: `View or download Sushant's resume:\n\n📄 <a href="resume.html">View Web Resume (SWE &amp; DevOps)</a>\n\n⬇️ <a href="assets/Sushant_Rana.pdf" download>Download PDF Resume</a>\n\nCovers Techventive Solutions (Nov 2025–Present), BhojFlow, QRCraft, Enterprise Recruitment System, College/Hackathon builds, Copado &amp; Salesforce certifications, and B.Tech CSE (Cybersecurity).`,
+            },
+            salesforce: {
+                text: `Sushant's Salesforce &amp; Copado engineering experience:\n\n• Sandbox-to-production CI/CD workflows &amp; Copado DevOps pipelines\n• 4-role RBAC &amp; field-level security (least-privilege access control)\n• REST API integrations &amp; automated 5-stage CRM workflows\n• <chip>Copado Salesforce DevOps Certified (2026)</chip>\n• <chip>Salesforce Certified Agentforce Specialist (2025)</chip>`,
+            },
+            bhojflow: {
+                text: `<strong>BhojFlow</strong> is Sushant's solo-built AI-powered web application.\n\n• Took MVP from initial architecture to live production launch solo\n• Balanced scalability, reliability &amp; infrastructure cost (polling vs WebSockets trade-off, API-based inference)\n• Iterated using live user feedback across structured release cycles\n\n<a href="projects.html#bhojflow-pane">→ View engineering case study</a>`,
+            },
+            qrcraft: {
+                text: `<strong>QRCraft</strong> is a QR Code Management SaaS platform.\n\n📈 Supported platform serving <chip>50+ active users</chip> and <chip>500+ generated QR codes</chip>\n• Collaborated on requirements, API tracking integrations, and scalable infrastructure trade-offs\n\n<a href="projects.html#qrcraft-pane">→ View case study</a>`,
+            },
+            insights: {
+                text: `Sushant shares engineering reflections on the Insights page:\n\n📝 Sandbox-to-Production Release Readiness\n📝 Least-Privilege RBAC Design for Multi-Role CRM Systems\n📝 REST API Integration Patterns in International Client Delivery\n📝 AI Coding Tools in 2026 Engineering Workflows\n\nRecommended reading: <em>The Phoenix Project</em>, <em>The Unicorn Project</em>, <em>Accelerate</em>, and Google's <em>Site Reliability Engineering</em>.\n\n<a href="insights.html">→ Read Engineering Notes</a>`,
+            },
+            location: {
+                text: `Sushant is based in <strong>Noida, Uttar Pradesh, India</strong> (working with Techventive Solutions, Dehradun).\n\nOpen to:\n• 🌐 Remote roles\n• 🏙 Hybrid / On-site roles (Noida / Delhi NCR / Bangalore / Pune / Relocation)\n\n📧 <a href="mailto:sushantrana2005@gmail.com">sushantrana2005@gmail.com</a>`,
             },
             thanks: {
-                text: `You're very welcome! 😊 Feel free to explore more:\n\n→ <a href="projects.html">Case Studies</a>\n→ <a href="artifacts.html">PM Artifacts</a>\n→ <a href="contact.html">Get in Touch</a>`,
+                text: `You're very welcome! 😊 Explore more:\n\n→ <a href="projects.html">Case Studies &amp; Hackathon Builds</a>\n→ <a href="artifacts.html">Engineering Artifacts Vault</a>\n→ <a href="contact.html">Contact Sushant</a>`,
             },
             bye: {
-                text: `Goodbye! 👋 It was great chatting with you.\nDon't hesitate to come back or <a href="contact.html">reach out directly</a> if you'd like to discuss a role with Sushant!`,
+                text: `Goodbye! 👋 Thanks for checking out Sushant's engineering portfolio.\nFeel free to <a href="contact.html">reach out anytime</a> if you're hiring for SWE, DevOps, Release, or Cloud Support roles!`,
             },
             fallback: {
-                text: `Hmm, I'm not sure about that specific topic. 🤔\n\nHere's what I can help with:\n→ <a href="projects.html">Case Studies</a>\n→ <a href="artifacts.html">PM Artifacts</a>\n→ <a href="contact.html">Contact Sushant</a>\n\nOr just ask me anything from the chips below!`,
+                text: `I didn't quite catch that — try asking about Sushant's <strong>skills</strong>, <strong>learning roadmap</strong>, <strong>hackathon projects</strong>, <strong>CI/CD experience</strong>, or <strong>certifications</strong>! 🤔\n\nOr tap one of the quick chips below.`,
             },
         },
         keywords: {
-            about:       ["who", "about", "sushant", "background", "bio"],
-            experience:  ["experience", "work", "worked", "career", "job", "role", "company", "techventive", "engineer"],
-            projects:    ["project", "case study", "case studies", "portfolio", "built", "made", "product", "bhojflow", "qrcraft", "salesforce recruitment"],
-            artifacts:   ["artifact", "prd", "user story", "roadmap", "rice", "moscow", "release note", "backlog"],
-            ai:          ["ai", "workflow", "cursor", "claude", "copilot", "chatgpt", "prompt", "llm", "automation"],
+            about:       ["who", "about", "sushant", "background", "bio", "education", "coer", "college", "degree"],
+            experience:  ["experience", "work", "worked", "career", "job", "role", "company", "techventive", "swe", "software engineer"],
+            hackathons:  ["hackathon", "college project", "langua", "fightcam", "snake", "flutter", "opencv", "mediapipe", "fastapi", "chatbot", "medical", "vision"],
+            projects:    ["project", "case study", "case studies", "portfolio", "built", "made", "bhojflow", "qrcraft", "recruitment"],
+            artifacts:   ["artifact", "release spec", "pipeline", "rbac", "user story", "gherkin", "release note", "runbook", "rollback"],
+            ai:          ["ai", "workflow", "cursor", "claude", "copilot", "prompt", "llm"],
             certs:       ["cert", "certification", "certified", "agentforce", "copado", "credential"],
-            hire:        ["hire", "why", "choose", "reason", "should", "advantage"],
+            learning:    ["learn", "learning", "upskill", "future", "goal", "goals", "roadmap", "linux", "aws", "docker", "jenkins", "next", "kubernetes", "terraform"],
+            skills:      ["skill", "tech", "technology", "stack", "know", "specialize", "expertise", "python", "git", "github", "jira", "api", "database", "cybersecurity", "devops"],
+            hire:        ["hire", "why", "choose", "reason", "should", "advantage", "fit", "candidate", "recruiter"],
             contact:     ["contact", "reach", "connect", "email", "linkedin", "github", "touch", "message"],
             resume:      ["resume", "cv", "download", "pdf"],
             salesforce:  ["salesforce", "crm", "apex", "flow", "permission", "sf"],
-            bhojflow:    ["bhojflow", "bhoj", "restaurant", "food"],
-            qrcraft:     ["qrcraft", "qr", "qr code", "saas"],
-            insights:    ["insight", "blog", "article", "book", "reading", "essay", "critique"],
-            location:    ["location", "where", "based", "live", "city", "remote", "wfh", "hybrid", "india", "noida"],
-            skills:      ["skill", "tech", "technology", "stack", "know", "specialize", "expertise"],
+            bhojflow:    ["bhojflow", "bhoj", "restaurant"],
+            qrcraft:     ["qrcraft", "qr"],
+            insights:    ["insight", "blog", "article", "book", "reading", "essay", "note", "phoenix", "accelerate", "sre"],
+            location:    ["location", "where", "based", "live", "city", "remote", "wfh", "hybrid", "india", "noida", "relocate"],
             thanks:      ["thank", "thanks", "thx", "ty", "appreciate"],
             bye:         ["bye", "goodbye", "see you", "later", "cya"],
         },
@@ -175,16 +165,6 @@
             .replace(/\n/g, "<br>");
     }
 
-    /* ── Typewriter effect ───────────────────────────────────────── */
-    function typeWriter(el, html, done) {
-        if (reduceMotion) { el.innerHTML = html; if (done) done(); return; }
-        // Strip HTML to get text, then re-insert incrementally (simplified: just fade-reveal chunks)
-        el.style.opacity = "0";
-        el.innerHTML = html;
-        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: "forwards" });
-        if (done) setTimeout(done, 320);
-    }
-
     /* ── State ───────────────────────────────────────────────────── */
     let isDark = false;
     let chatOpen = false;
@@ -194,17 +174,14 @@
     function buildUI() {
         const wrap = document.createElement("div");
         wrap.className = "pf-bot-wrap";
-        wrap.setAttribute("aria-label", "AI Portfolio Assistant");
+        wrap.setAttribute("aria-label", "AI Engineering Portfolio Assistant");
 
         wrap.innerHTML = `
-            <!-- Nudge tooltip -->
             <div class="pf-bot-nudge" id="pfNudge" role="status">
-                👋 Ask me about Sushant!
+                👋 Ask me about Sushant's stack!
             </div>
 
-            <!-- Chat window -->
             <div class="pf-bot-window" id="pfWindow" role="dialog" aria-modal="true" aria-label="Portfolio AI Assistant">
-                <!-- Header -->
                 <div class="pf-bot-header">
                     <div class="pf-bot-avatar-wrap">
                         <div class="pf-bot-avatar" aria-hidden="true">
@@ -212,8 +189,8 @@
                         </div>
                     </div>
                     <div class="pf-bot-header-info">
-                        <h4>Aria &mdash; Portfolio Assistant</h4>
-                        <span class="pf-bot-status"><span class="dot"></span>Online · Knows everything about Sushant</span>
+                        <h4>Aria &mdash; Engineering Assistant</h4>
+                        <span class="pf-bot-status"><span class="dot"></span>Online · SWE &amp; DevOps Portfolio</span>
                     </div>
                     <button class="pf-bot-theme-btn" id="pfThemeBtn" aria-label="Toggle theme" title="Toggle dark/light mode">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -230,17 +207,14 @@
                     </button>
                 </div>
 
-                <!-- Messages -->
                 <div class="pf-bot-messages" id="pfMessages" aria-live="polite" aria-atomic="false"></div>
 
-                <!-- Quick chips -->
                 <div class="pf-bot-chips" id="pfChips" role="group" aria-label="Quick topic shortcuts">
                     ${KB.chips.map(c => `<button class="pf-chip" data-key="${c.key}">${c.label}</button>`).join("")}
                 </div>
 
-                <!-- Input -->
                 <div class="pf-bot-input-row">
-                    <input class="pf-bot-input" id="pfInput" type="text" placeholder="Ask me anything…" autocomplete="off" aria-label="Type your question">
+                    <input class="pf-bot-input" id="pfInput" type="text" placeholder="Ask about CI/CD, Linux/AWS, projects…" autocomplete="off" aria-label="Type your question">
                     <button class="pf-bot-send" id="pfSend" aria-label="Send message">
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                             <line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>
@@ -249,7 +223,6 @@
                 </div>
             </div>
 
-            <!-- Toggle button -->
             <button class="pf-bot-toggle" id="pfToggle" aria-label="Open AI assistant" aria-expanded="false">
                 <span class="pf-bot-face" aria-hidden="true">
                     ${AVATAR_MINI.replace('viewBox="0 0 80 80"', 'viewBox="0 0 80 80" width="36" height="36"')}
@@ -266,7 +239,6 @@
         return wrap;
     }
 
-    /* ── Add a message bubble ────────────────────────────────────── */
     function addMessage(html, isUser = false) {
         const msgs = document.getElementById("pfMessages");
         const row = document.createElement("div");
@@ -280,7 +252,6 @@
         return row;
     }
 
-    /* ── Typing indicator ────────────────────────────────────────── */
     function showTyping() {
         const msgs = document.getElementById("pfMessages");
         const t = document.createElement("div");
@@ -297,7 +268,6 @@
         if (t) t.remove();
     }
 
-    /* ── Handle user input ───────────────────────────────────────── */
     function handleInput(raw) {
         const text = (raw || "").trim();
         if (!text) return;
@@ -307,7 +277,7 @@
         addMessage(text, true);
         showTyping();
 
-        const delay = reduceMotion ? 200 : 600 + Math.random() * 600;
+        const delay = reduceMotion ? 200 : 500 + Math.random() * 450;
         setTimeout(() => {
             hideTyping();
             const resp = getResponse(text);
@@ -315,14 +285,12 @@
         }, delay);
     }
 
-    /* ── Theme toggle ────────────────────────────────────────────── */
     function syncTheme() {
         const win = document.getElementById("pfWindow");
         if (!win) return;
         win.classList.toggle("theme-dark", isDark);
     }
 
-    /* ── Init ────────────────────────────────────────────────────── */
     function init() {
         buildUI();
 
@@ -334,19 +302,16 @@
         const pfSend  = document.getElementById("pfSend");
         const chips   = document.querySelectorAll(".pf-chip");
 
-        /* Auto-detect page dark theme from CSS variable */
         const rootBg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
         if (rootBg && rootBg.length > 0 && rootBg.startsWith("#0")) {
             isDark = true;
             syncTheme();
         }
 
-        /* Nudge tooltip — auto-hide after 6s */
         setTimeout(() => {
             if (!chatOpen && nudge) nudge.classList.add("hide");
         }, 6000);
 
-        /* Toggle open/close */
         toggle.addEventListener("click", () => {
             chatOpen = !chatOpen;
             win.classList.toggle("is-open", chatOpen);
@@ -357,7 +322,6 @@
 
             if (chatOpen) {
                 pfInput.focus();
-                /* Onboarding greeting */
                 if (!greeted) {
                     greeted = true;
                     setTimeout(() => {
@@ -366,49 +330,46 @@
                             hideTyping();
                             const greeting = KB.greetings[Math.floor(Math.random() * KB.greetings.length)];
                             addMessage(greeting, false);
-                        }, reduceMotion ? 200 : 900);
-                    }, 300);
+                        }, reduceMotion ? 200 : 750);
+                    }, 250);
                 }
             }
         });
 
-        /* Escape to close */
         document.addEventListener("keydown", (e) => {
             if (e.key === "Escape" && chatOpen) toggle.click();
         });
 
-        /* Theme button */
         themeBtn.addEventListener("click", () => {
             isDark = !isDark;
             syncTheme();
         });
 
-        /* Send button */
         pfSend.addEventListener("click", () => handleInput(pfInput.value));
 
-        /* Enter key */
         pfInput.addEventListener("keydown", (e) => {
             if (e.key === "Enter") handleInput(pfInput.value);
         });
 
-        /* Quick chips */
         chips.forEach(chip => {
             chip.addEventListener("click", () => {
                 const key = chip.dataset.key;
                 const resp = KB.responses[key] || KB.responses.fallback;
 
-                /* Open window if closed */
-                if (!chatOpen) { chatOpen = true; win.classList.add("is-open"); toggle.classList.add("is-open"); toggle.setAttribute("aria-expanded", "true"); }
+                if (!chatOpen) {
+                    chatOpen = true;
+                    win.classList.add("is-open");
+                    toggle.classList.add("is-open");
+                    toggle.setAttribute("aria-expanded", "true");
+                }
 
-                /* Fake user sends chip label as message */
                 addMessage(chip.textContent, true);
                 showTyping();
-                setTimeout(() => { hideTyping(); addMessage(resp.text, false); }, reduceMotion ? 200 : 700);
+                setTimeout(() => { hideTyping(); addMessage(resp.text, false); }, reduceMotion ? 200 : 550);
             });
         });
     }
 
-    /* ── Boot ────────────────────────────────────────────────────── */
     if (document.readyState === "loading") {
         document.addEventListener("DOMContentLoaded", init);
     } else {

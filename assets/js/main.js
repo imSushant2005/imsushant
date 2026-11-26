@@ -130,7 +130,7 @@
         counters.forEach((counter) => observer.observe(counter));
     }
 
-    // Tabbable UI Components (Case Studies, PM Artifacts)
+    // Tabbable UI Components (Case Studies, Engineering Artifacts)
     function initTabs() {
         document.querySelectorAll("[data-tab-group]").forEach((group) => {
             const buttons = group.querySelectorAll("[data-tab-target]");
@@ -163,36 +163,6 @@
         });
     }
 
-    // RICE Score Interactive Calculator
-    function initRiceCalculator() {
-        const reach = document.getElementById("rice-reach");
-        const impact = document.getElementById("rice-impact");
-        const confidence = document.getElementById("rice-confidence");
-        const effort = document.getElementById("rice-effort");
-        const output = document.getElementById("rice-score-display");
-
-        if (!reach || !impact || !confidence || !effort || !output) return;
-
-        function calculate() {
-            const r = parseFloat(reach.value) || 0;
-            const i = parseFloat(impact.value) || 0;
-            const c = (parseFloat(confidence.value) || 0) / 100;
-            const e = parseFloat(effort.value) || 1;
-
-            if (e <= 0) {
-                output.textContent = "Effort > 0";
-                return;
-            }
-
-            const score = (r * i * c) / e;
-            output.textContent = score.toFixed(1);
-        }
-
-        [reach, impact, confidence, effort].forEach((input) => {
-            input.addEventListener("input", calculate);
-        });
-    }
-
     // Initialize all modules on DOM ready
     document.addEventListener("DOMContentLoaded", () => {
         initIcons();
@@ -202,7 +172,6 @@
         initReveals();
         initCounters();
         initTabs();
-        initRiceCalculator();
     });
 
 })();
